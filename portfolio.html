@@ -160,7 +160,6 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .xd{margin:26px 0 34px;font:500 30px/1.4 "Geist",Inter,Arial,sans-serif;letter-spacing:-.03em}
 .xside{position:absolute;left:1130px;top:230px;width:690px;height:560px}
 
-.rbox{position:absolute;left:0;top:0;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:8px;background:var(--pink);box-shadow:0 6px 14px #ff3d7f66}
 .sflow .spk{width:28px;height:28px;margin-top:-14px;border-radius:7px;box-shadow:0 6px 14px #ff3d7f66}
 
 .isopods{position:absolute;right:8px;top:12px;width:360px;height:300px;overflow:visible;pointer-events:none}
@@ -235,10 +234,8 @@ a.underlink:hover,a.underlink:focus-visible{color:var(--blue);border-bottom-colo
 .me{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;visibility:hidden;opacity:0}
 .me .cursor-tag{background:var(--blue)}
 
-/* ---------- premium motion layers: About · Education · How I work ---------- */
+/* ---------- premium motion layers: About · Education ---------- */
 .fx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
-.fx-net path{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:1 2;opacity:.3}
-.fx-net circle{fill:var(--blue);opacity:.55}.fx-net circle.p{fill:var(--pink);opacity:.85}
 .panel{overflow:hidden}
 .glare{position:absolute;inset:0;left:-100%;pointer-events:none;z-index:4;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%)}
 .lede .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em 0 .18em;margin:-.05em 0 -.18em}
@@ -265,38 +262,21 @@ a.underlink:hover,a.underlink:focus-visible{color:var(--blue);border-bottom-colo
 .tick{stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.7}
 .dash{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 12;opacity:.7}
 .core{fill:var(--pink)}
+.edu-grid{position:absolute;left:100px;right:100px;top:210px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+.edu-card{position:relative;min-height:575px;padding:38px 42px;overflow:hidden}
+.edu-card:after{content:"";position:absolute;right:-120px;bottom:-160px;width:360px;height:360px;border:42px solid var(--tint);border-radius:50%;opacity:.8}
+.edu-kicker{position:relative;z-index:1;font:17px var(--m);color:var(--blue);letter-spacing:-.04em}
+.edu-heading{position:relative;z-index:1;margin:14px 0 35px;font-size:52px;line-height:.95;letter-spacing:-.08em}
+.degree{position:relative;z-index:1;display:grid;grid-template-columns:50px 1fr;gap:18px;padding:20px 0;border-top:2px solid var(--tint)}
+.degree:last-child{border-bottom:2px solid var(--tint)}
+.degree-no{font:16px var(--m);color:var(--pink)}
+.degree b{display:block;font-size:27px;line-height:1.05;letter-spacing:-.06em}.degree span{display:block;margin-top:9px;font:16px/1.35 var(--m);color:var(--muted);letter-spacing:-.04em}
+.credential{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-top:2px solid var(--tint)}
+.credential:last-child{border-bottom:2px solid var(--tint)}
+.credential-name{font-size:23px;line-height:1.08;font-weight:600;letter-spacing:-.055em}.credential-issuer{display:block;margin-top:7px;font:15px var(--m);color:var(--muted)}
+.credential a{flex:none;color:var(--blue);font:15px var(--m);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:3px;transition:color .2s,transform .2s}.credential a:hover{color:var(--pink);border-color:var(--pink);transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.orbit{animation:none}}
 
-/* ---------- education + certifications (v2: stair climb + card deck) ---------- */
-.etl{position:absolute;left:100px;top:230px;width:840px;height:600px;padding:34px 40px;overflow:hidden}
-.climb{position:relative;width:760px;height:400px;margin-top:12px}
-.stair{position:absolute;left:0;top:0;width:760px;height:400px;overflow:visible;pointer-events:none}
-.tread{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;filter:drop-shadow(0 0 8px #2b4bff88)}
-.mass{position:absolute;left:380px;top:230px;width:380px;height:170px;background:repeating-linear-gradient(135deg,var(--tint) 0 10px,transparent 10px 20px)}
-.stp{position:absolute;width:356px;height:200px;padding:16px 18px;border-radius:20px;background:var(--tint)}
-.stp.s0{left:0;top:190px}.stp.s1{left:396px;top:20px}
-.stp .sh{display:flex;justify-content:space-between;align-items:flex-start}
-.stp h3{margin:10px 0 6px;font-size:32px;line-height:1.05;letter-spacing:-.07em}
-.stp p{margin:0;font:15px/1.35 var(--m)}
-.graphic{min-width:84px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--card);text-align:center;font:600 20px/1.1 var(--m);letter-spacing:-.05em}
-.hcube{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:7px;z-index:4;background:var(--pink);box-shadow:0 6px 14px #ff3d7f66}
-.eprog{position:absolute;left:400px;top:262px;width:340px}
-.eprog .progress{margin:0 0 10px;background:var(--card)}
-.certs{position:absolute;left:980px;top:230px;width:840px}
-.cert{position:relative;height:180px;margin-bottom:30px;padding:0;overflow:hidden;pointer-events:auto;transition:box-shadow .25s}
-.cert:hover,.cert.on{box-shadow:0 0 0 5px var(--blue),0 18px 36px var(--sh)}
-.tilt{position:absolute;inset:0;padding:0 36px 0 210px;display:flex;flex-direction:column;justify-content:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
-.cert h3{margin:6px 0 4px;font-size:28px;line-height:1.1;letter-spacing:-.07em}
-.cert p{margin:0;font:15px var(--m);color:var(--muted)}
-.cbadge{position:absolute;left:34px;top:20px;width:140px;height:140px;display:grid;place-items:center;text-align:center;font:600 26px/1.15 var(--m);letter-spacing:-.05em}
-.cbadge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 2}
-.cred{display:inline-block;margin-top:8px;font:16px var(--m);color:inherit;text-decoration:none;border-bottom:2px solid var(--ink)}
-.cred:hover{color:var(--blue);border-color:var(--blue)}
-.shn{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,#2b4bff33,transparent);pointer-events:none}
-.laser{position:absolute;left:0;right:0;top:0;height:3px;opacity:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,transparent,var(--blue) 20%,var(--pink) 80%,transparent);box-shadow:0 0 18px 4px #2b4bff88}
-.spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(43,75,255,.16),transparent 70%)}
-.cert:hover .spot,.cert.on .spot{opacity:1}
 </style>
 </head>
 <body>
@@ -315,12 +295,12 @@ const CONFIG = {
   rollWords: ['pipelines', 'clusters', 'platforms', 'workflows'],
 
   // PLACEHOLDER contact details
-  location: 'City, Country',
-  email: 'hello@example.com',
+  location: 'Cochin🌴, India',
+  email: 'iamanandhakrishnanr@gmail.com',
   links: {
-    github:   'https://github.com/example',                      // PLACEHOLDER
-    linkedin: 'https://linkedin.com/in/example',                 // PLACEHOLDER
-    resume:   'https://example.com/anandhakrishnan-r-resume.pdf',// PLACEHOLDER
+    github:   'https://github.com/AnanadhakrishnanR',
+    linkedin: 'https://www.linkedin.com/in/anandha-krishnan-r-9007972a4/',
+    resume:   'https://docs.google.com/document/d/10tkXWgVUj_SnGqofz-lMbhGZvmlYLI4x/edit#heading=h.dtlswoyht6j6',
     email:    'mailto:hello@example.com'                         // PLACEHOLDER
   },
 
@@ -328,14 +308,15 @@ const CONFIG = {
   focus: [['Cloud', 'Infrastructure'], ['Containers', 'Kubernetes'], ['IaC', 'Reviewable'], ['Delivery', 'CI/CD'], ['Platform', 'Reliability']],
   approach: ['repeatable', 'observable', 'resilient'],
 
-  how: [
-    ['Define', 'infrastructure as code'],
-    ['Deliver', 'CI/CD · GitOps'],
-    ['Run', 'containers · Kubernetes'],
-    ['Observe', 'metrics · logs · alerts']
+  education: [
+    { degree: 'Master of Computer Applications', school: 'SRM Institute of Science and Technology', dates: '2025–2027 · ongoing' },
+    { degree: 'Bachelor of Computer Applications', school: 'Mahatma Gandhi University', dates: '2022–2025' }
   ],
-  howCaption: '// the systems behind reliable software delivery',
-  rhythm: [['Defines it.', '// as code'], ['Ships it.', '// repeatably'], ['Watches it.', '// observably']],
+  certifications: [
+    { name: 'AWS Certified Cloud Practitioner ', issuer: 'AWS', url: 'https://example.com' },
+    { name: 'HashiCorp Certified: Terraform Associate', issuer: 'HashiCorp', url: 'https://example.com' },
+    { name: 'GitHub Foundations: CH900', issuer: 'GitHub', url: 'https://example.com' }
+  ],
 
   experience: {
     company: 'Web Castle',
@@ -344,14 +325,6 @@ const CONFIG = {
     desc: 'Supporting hands-on learning and implementation across DevOps practices, cloud tooling, deployment workflows, infrastructure automation, and containerized environments.',
     areas: [['Practice', 'DevOps practices'], ['Tooling', 'Cloud tooling'], ['Delivery', 'Deployment workflows'], ['Automation', 'Infrastructure automation'], ['Runtime', 'Containerized environments']]
   },
-
-  education: [
-    { kind: 'Education · Ongoing', title: 'Master of Computer Applications', place: 'SRM Institute of Science and Technology', years: '2025–2027', badge: 'MCA' },
-    { kind: 'Education', title: 'Bachelor of Computer Applications', place: 'Mahatma Gandhi University', years: '2022–2025', badge: 'BCA' },
-    { kind: 'Certification', title: 'Certified Kubernetes Administrator', place: 'CKA', badge: 'CKA', credential: 'https://example.com/credential/cka' },                       // PLACEHOLDER
-    { kind: 'Certification', title: 'AWS Certified Solutions Architect – Associate', place: 'AWS', badge: 'AWS\nSAA', credential: 'https://example.com/credential/aws-saa' },  // PLACEHOLDER
-    { kind: 'Certification', title: 'HashiCorp Certified: Terraform Associate', place: 'HashiCorp', badge: 'TF\nAssoc', credential: 'https://example.com/credential/terraform' } // PLACEHOLDER
-  ],
 
   projects: {
     atlas: {
@@ -506,8 +479,7 @@ const projHead = p => `${titleOf(p.title)}<div class="plabel">// ${esc(p.badge)}
    Slide markup (all generated from CONFIG)
 ------------------------------------------------------------------ */
 const A = C.projects.atlas, T = C.projects.terraform, S = C.projects.sentinel, X = C.experience;
-const CHAPTERS = ['Home', 'About', 'Education', 'Systems', 'Experience', 'Contact'];
-const EDU = C.education.filter(e => /^Education/.test(e.kind)).reverse(), CERTS = C.education.filter(e => e.kind === 'Certification');
+const CHAPTERS = ['Home', 'About', 'Qualifications', 'Systems', 'Experience', 'Contact'];
 
 const SL = [
   { id: 'hero', ch: 0, title: 'Meet Anandhakrishnan', build: tHero, html: `
@@ -530,30 +502,17 @@ const SL = [
       <p class="lede">${esc(C.about)}</p>
     </div>` },
 
-  { id: 'education', ch: 2, title: 'Education & certifications', build: tEdu, html: `
-    <div class="scene edu">${titleOf('Education & Certifications')}
-      <article class="card etl"><div class="card-title">Education</div><div class="card-sub">Academic path</div>
-        <div class="climb">
-          <div class="mass"></div>
-          <svg class="stair" viewBox="0 0 760 400" aria-hidden="true"><path class="tread" pathLength="1" d="M0 400H380V230H760"/></svg>
-          ${EDU.map((e, i) => `<div class="stp s${i}"><div class="sh"><div class="mono blue">${esc(e.years)}${/Ongoing/.test(e.kind) ? ' · ongoing' : ''}</div><div class="graphic">${esc(e.badge)}</div></div><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p></div>`).join('')}
-          <i class="hcube"></i>
-          <div class="eprog"><div class="progress live"><i></i></div><div class="mono muted">// MCA in progress</div></div>
-        </div>
-      </article>
-      <div class="certs">${CERTS.map(e => `<article class="card cert" tabindex="0"><div class="tilt"><div class="cbadge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="46" pathLength="1"/></svg><span>${esc(e.badge).replace(/\n/g, '<br>')}</span></div><div class="ctext"><div class="mono blue">${esc(e.kind)}</div><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p><a class="cred" href="${esc(e.credential)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">View credential ↗</a></div><i class="spot"></i></div><i class="laser"></i><i class="shn"></i></article>`).join('')}</div>
+  { id: 'education', ch: 2, title: 'Education & Certifications', build: tEducation, html: `
+    <div class="scene education">${titleOf('Education & Certifications')}
+      <div class="edu-grid">
+        <article class="card edu-card education-card"><div class="edu-kicker">// academic foundation</div><h2 class="edu-heading">Education</h2>${C.education.map((e, i) => `<div class="degree"><span class="degree-no">0${i + 1}</span><div><b>${esc(e.degree)}</b><span>${esc(e.school)}<br>${esc(e.dates)}</span></div></div>`).join('')}</article>
+        <article class="card edu-card cert-card"><div class="edu-kicker">// verified learning</div><h2 class="edu-heading">Certifications</h2>${C.certifications.map(c => `<div class="credential"><div><div class="credential-name">${esc(c.name)}</div><span class="credential-issuer">${esc(c.issuer)}</span></div><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">View credential ↗</a></div>`).join('')}</article>
+      </div>
     </div>` },
-
-  { id: 'how', ch: 3, title: 'How I work', build: tHow, html: `
-    <div class="scene hood">${titleOf('How I Work')}
-      <div class="pipeline"><i class="pipe-line"></i>${C.how.map(n => `<div class="node">${esc(n[0])}<small>${esc(n[1])}</small></div>`).join('')}</div>
-      <div class="cap">${esc(C.howCaption)}</div>
-    </div>
-    <div class="scene rh"><div class="rhythm">${C.rhythm.map(r => `<div class="rhythm-line"><span>${esc(r[0])}</span> <small>${esc(r[1])}</small></div>`).join('')}</div></div>` },
 
   { id: 'atlas', ch: 3, title: 'Atlas', build: tAtlas, html: `
     <div class="scene proj atlas">${projHead(A)}
-      <i class="slink"></i><i class="rbox"></i>
+      <i class="slink"></i>
       <div class="steps" role="group" aria-label="Delivery steps">${A.steps.map((s, i) => `<button type="button" class="step" data-i="${i}" aria-pressed="false"><span class="n">0${i + 1}</span><b>${esc(s.s)}</b><small>${esc(s.t)}</small></button>`).join('')}</div>
       <article class="card detail" aria-live="polite"><div class="dk"></div><div class="dt"></div><p class="dp"></p></article>
       <article class="card roll"><div class="card-title">Rollout</div><div class="card-sub" id="rsub">Release progress</div><div class="progress"><i></i></div><div class="mono"><span class="rpct blue">0%</span></div><div class="mono muted rcap">// simulated pods, not live cluster data</div></article>
@@ -608,7 +567,7 @@ const isoGrid = (K, S, cols, rows, gap, size, h, cls, cell, lbl) => {
 };
 
 /* ------------------------------------------------------------------
-   Premium motion kit (About · Education · How I work)
+   Premium motion kit (About · Education)
 ------------------------------------------------------------------ */
 const GLY = '!<>-_/\\[]{}=+*^?#01', NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k])); if (parent) parent.appendChild(e); return e; };
@@ -676,12 +635,7 @@ function tHero(q, c) {
 
 function tAbout(q, c) {
   const tl = gsap.timeline(), sc = $('.about', q), panels = $$('.panel', sc), lede = $('.lede', sc);
-  /* decorative layers: a constellation behind the cards, a glare on each card, a reading rule above the lede */
-  const net = fxLayer(sc, 'fx fx-net');
-  const PT = [[60, 120], [300, 70], [620, 150], [980, 60], [1330, 140], [1640, 70], [1860, 200], [70, 420], [1850, 520], [60, 720], [1860, 760], [160, 900], [520, 990], [900, 920], [1260, 1000], [1620, 930], [1840, 1020], [410, 880]];
-  const lines = [];
-  PT.forEach((a, i) => PT.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 500) lines.push(svgEl('path', { d: `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, pathLength: 1 }, net)); }));
-  const dots = PT.map((p, i) => svgEl('circle', { cx: p[0], cy: p[1], r: i % 4 ? 4 : 7, class: i % 4 ? '' : 'p' }, net));
+  /* decorative layers: a glare on each card, a reading rule above the lede */
   panels.forEach(p => p.insertAdjacentHTML('beforeend', '<i class="glare"></i>'));
   const rule = document.createElement('i'); rule.className = 'lede-rule'; sc.appendChild(rule);
   const words = splitWords(lede, /^(repeatable|observable|resilient)/);
@@ -689,9 +643,7 @@ function tAbout(q, c) {
 
   tl.set(sc, { autoAlpha: 1 }, 0);
   scramble(tl, $('.section-title', sc), .05, .8);
-  tl.from(lines, { strokeDashoffset: 1, duration: 1.6, stagger: { each: .05, from: 'random' }, ease: 'power2.inOut' }, .1)
-    .from(dots, { scale: 0, transformOrigin: '50% 50%', duration: .7, stagger: { each: .05, from: 'random' }, ease: 'elastic.out(1,.5)' }, .2)
-    .from(panels, { rotationY: i => [-62, 0, 62][i], rotationX: i => (i === 1 ? -55 : 0), z: -520, y: 90, autoAlpha: 0, stagger: .2, duration: 1.05, ease: 'expo.out' }, .25)
+  tl.from(panels, { rotationY: i => [-62, 0, 62][i], rotationX: i => (i === 1 ? -55 : 0), z: -520, y: 90, autoAlpha: 0, stagger: .2, duration: 1.05, ease: 'expo.out' }, .25)
     .fromTo($$('.glare', sc), { xPercent: 0 }, { xPercent: 200, duration: 1.1, stagger: .2, ease: 'power2.inOut' }, .75);
   panels.forEach((p, i) => scramble(tl, $('.card-title', p), .6 + i * .2, .6));
   tl.from($$('.card-sub', sc), { y: 16, autoAlpha: 0, stagger: .2, duration: .45 }, .85)
@@ -709,82 +661,19 @@ function tAbout(q, c) {
   return tl;
 }
 
-function tHow(q, c) {
-  const tl = gsap.timeline(), hood = $('.hood', q), rh = $('.rh', q), nodes = $$('.node', hood), pipe = $('.pipe-line', hood);
-  /* ---- scene 1: the delivery loop ---- */
-  const fx = fxLayer(hood, 'fx');
-  nodes.forEach(n => {
-    const w = n.offsetWidth, h = n.offsetHeight, s = svgEl('svg', { class: 'trace', width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
-    svgEl('rect', { x: 2, y: 2, width: w - 4, height: h - 4, rx: 20, pathLength: 1 }, s);
-    n.appendChild(s); n.insertAdjacentHTML('beforeend', '<i class="nrip"></i>');
-  });
-  const pr = stageRect(pipe), py = pr.y + 2.5, rects = nodes.map(stageRect);
-  const sx = rects[3].x + rects[3].w / 2, ex = rects[0].x + rects[0].w / 2, by = rects[0].y + rects[0].h;
-  const loop = svgEl('path', { class: 'floop', d: `M${sx} ${by + 4}C${sx} ${by + 112} ${ex} ${by + 112} ${ex} ${by + 16}`, pathLength: 1 }, fx);
-  const head = svgEl('path', { class: 'fhead', d: `M${ex - 11} ${by + 30}L${ex} ${by + 14}L${ex + 11} ${by + 30}`, pathLength: 1 }, fx);
-  const runners = [0, 1, 2].map(k => svgEl('circle', { class: 'runner', r: 9 - k * 2, cx: sx, cy: by + 4 }, fx));
-  const beam = document.createElement('i'); beam.className = 'beam'; hood.appendChild(beam);
-  const len = loop.getTotalLength(), o = { p: 0 };
-  const run = () => runners.forEach((r, k) => { const pt = loop.getPointAtLength(len * Math.max(0, o.p - k * .035)); r.setAttribute('cx', pt.x); r.setAttribute('cy', pt.y); });
-  gsap.set(nodes, { transformPerspective: 1100 });
-  const act = [.45, .84, 1.46, 2.0];  /* when the line head reaches each node */
-
-  tl.set(hood, { autoAlpha: 1 }, 0);
-  scramble(tl, $('.section-title', hood), .05, .8);
-  tl.from(pipe, { scaleX: 0, duration: 1.7, ease: 'none' }, .3)
-    .set(beam, { autoAlpha: 0 }, 0).set(beam, { autoAlpha: 1 }, .3)
-    .fromTo(beam, { x: 195 }, { x: 1465, duration: 1.7, ease: 'none' }, .3)
-    .to(beam, { autoAlpha: 0, duration: .3 }, 2);
-  nodes.forEach((n, i) => {
-    const t = act[i];
-    tl.from(n, { y: 90, z: -500, rotationX: -70, autoAlpha: 0, duration: .9, ease: 'expo.out' }, t - .4)
-      .from($('rect', n), { strokeDashoffset: 1, duration: .7, ease: 'power2.inOut' }, t - .05)
-      .from($$('small', n), { y: 10, autoAlpha: 0, duration: .4 }, t + .25)
-      .to(n, { borderColor: BLUE, duration: .2 }, t + .5)
-      .fromTo($('.nrip', n), { scale: 1, autoAlpha: .8 }, { scale: 1.22, autoAlpha: 0, duration: .8, ease: 'power2.out', immediateRender: false }, t + .5);
-  });
-  typeIn(tl, $('.cap', hood), 1, 1.9);
-  packets(tl, hood, py, rects[0].x + rects[0].w, rects[3].x, PINK, 2.1, 4, .8);
-  tl.from(loop, { strokeDashoffset: 1, duration: 1.1, ease: 'power2.inOut' }, 2.4)
-    .from(head, { strokeDashoffset: 1, duration: .3 }, 3.3)
-    .set(runners, { autoAlpha: 1 }, 3.1)
-    .fromTo(o, { p: 0 }, { p: 1, duration: 1.1, ease: 'power1.inOut', onUpdate: run }, 3.1)
-    .to(runners, { autoAlpha: 0, duration: .2 }, 4.2);
-
-  /* ---- transition: the whole diagram irises shut, the next scene irises open ---- */
-  const tX = 4.4, T0 = tX + .2;
-  tl.fromTo(hood, { clipPath: 'circle(150% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)', duration: .75, ease: 'expo.inOut' }, tX)
-    .set(rh, { autoAlpha: 1 }, T0)
-    .fromTo(rh, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(150% at 50% 50%)', duration: .95, ease: 'expo.out' }, T0);
-  const iris = document.createElement('i'); iris.className = 'iris'; rh.appendChild(iris);
-  tl.fromTo(iris, { scale: 0, autoAlpha: 1 }, { scale: 16, autoAlpha: 0, duration: 1.1, ease: 'power2.out' }, T0);
-
-  /* ---- scene 2: define, ship, watch: three wipes and a loop that closes ---- */
-  const ring = fxLayer(rh, 'fx'), CX = 1480, CY = 540, R = 215, org = `${CX} ${CY}`;
-  const g = svgEl('g', {}, ring), spin = svgEl('g', {}, g);
-  const pol = (a, r) => [CX + Math.cos(a * Math.PI / 180) * r, CY + Math.sin(a * Math.PI / 180) * r];
-  const arcs = [0, 1, 2].map(k => { const a0 = -90 + k * 120 + 9, p0 = pol(a0, R), p1 = pol(a0 + 102, R); return svgEl('path', { class: 'arc a' + k, d: `M${p0[0]} ${p0[1]}A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}`, pathLength: 1 }, spin); });
-  [0, 1, 2].forEach(k => { const p = pol(-90 + k * 120 + 111, R); svgEl('circle', { class: 'rd a' + k, cx: p[0], cy: p[1], r: 13 }, spin); });
-  const ticks = []; for (let i = 0; i < 72; i++) { const p0 = pol(i * 5, R + 34), p1 = pol(i * 5, R + (i % 6 ? 44 : 56)); ticks.push(svgEl('path', { class: 'tick', d: `M${p0[0]} ${p0[1]}L${p1[0]} ${p1[1]}` }, g)); }
-  const inner = svgEl('circle', { class: 'dash', cx: CX, cy: CY, r: R - 52 }, g), core = svgEl('circle', { class: 'core', cx: CX, cy: CY, r: 12 }, g);
-  const rlines = $$('.rhythm-line', rh), B = i => T0 + .55 + i * .6, last = B(rlines.length - 1);
-  tl.from(g, { scale: .55, rotation: -80, autoAlpha: 0, svgOrigin: org, duration: 1.1, ease: 'expo.out' }, T0 + .1)
-    .from(ticks, { autoAlpha: 0, stagger: .012, duration: .25 }, T0 + .3)
-    .from(core, { scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(3)' }, T0 + .4);
-  rlines.forEach((line, i) => {
-    const b = B(i), letters = splitLetters($('span', line)), small = $('small', line);
-    line.insertAdjacentHTML('beforeend', `<i class="wbar" style="background:${['var(--blue)', 'var(--pink)', 'var(--ink)'][i % 3]}"></i>`);
-    const bar = $('.wbar', line);
-    tl.fromTo(bar, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .4, ease: 'expo.inOut' }, b)
-      .set(bar, { transformOrigin: '100% 50%' }, b + .4)
-      .to(bar, { scaleX: 0, duration: .45, ease: 'expo.inOut' }, b + .4)
-      .from(letters, { yPercent: 120, rotationX: -80, transformPerspective: 700, transformOrigin: '50% 100%', autoAlpha: 0, stagger: .03, duration: .6, ease: 'back.out(1.5)' }, b + .3)
-      .from(small, { text: '', duration: .5, ease: 'none' }, b + .75)
-      .from(arcs[i], { strokeDashoffset: 1, duration: .9, ease: 'power2.inOut' }, b + .1);
-  });
-  tl.to(core, { scale: 2.4, transformOrigin: '50% 50%', duration: .35, yoyo: true, repeat: 1, ease: 'power2.out' }, last + .5)
-    .to(spin, { rotation: 360, svgOrigin: org, duration: 1.3, ease: 'power3.inOut' }, last + .5)
-    .to(inner, { rotation: -360, svgOrigin: org, duration: 1.3, ease: 'power3.inOut' }, last + .5);
+function tEducation(q, c) {
+  const tl = gsap.timeline(), sc = $('.education', q), cards = $$('.edu-card', sc), degrees = $$('.degree', sc), credentials = $$('.credential', sc);
+  const title = $('.section-title', sc);
+  tl.set(sc, { autoAlpha: 1 }, 0)
+    .from(title, { y: 22, autoAlpha: 0, duration: .45, ease: 'expo.out' }, .05)
+    .from(cards, { y: 90, rotationX: 7, transformPerspective: 1400, autoAlpha: 0, stagger: .14, duration: .9, ease: 'expo.out' }, .2)
+    .from($$('.edu-kicker,.edu-heading', sc), { y: 24, autoAlpha: 0, stagger: .08, duration: .55, ease: 'expo.out' }, .55)
+    .from(degrees, { x: -44, autoAlpha: 0, stagger: .18, duration: .65, ease: 'power4.out' }, .95)
+    .from(credentials, { x: 44, autoAlpha: 0, stagger: .18, duration: .65, ease: 'power4.out' }, 1.1)
+    .from($$('.credential a', sc), { scaleX: 0, transformOrigin: 'left', stagger: .18, duration: .45, ease: 'power3.out' }, 1.55);
+  const target = $('.credential a', sc);
+  cursorToEl(c, tl, target, 2.65); click(c, tl, target, 3.1);
+  setSelection(c, stageRect($('.cert-card', sc)), tl, 3.45, .55);
   return tl;
 }
 
@@ -794,13 +683,11 @@ function tAtlas(q, c) {
   const kb = (ox, S, c, r, g, sz, l, cell) => isoGrid(isoKit(1, ox, 50), S, c, r, g, sz, 40, 'cube', cell, l);
   $('.ibig', sc).innerHTML = kb(298, [170, 95], 2, 1, 20, 55, i => ['git', 'img'][i], 'bcube') + kb(826, [262, 182], 3, 2, 22, 58, () => 'v1', 'ipod') + kb(1400, [110, 110], 1, 1, 25, 60, () => 'prom', 'ocube');
   const bcubes = $$('.bcube', sc), ocube = $('.ocube', sc);
-  const rbox = $('.rbox', sc), bar = $('.roll .progress i', sc), pct = $('.rpct', sc), pods = $$('.ipod', sc), rcap = $('.rcap', sc);
+  const bar = $('.roll .progress i', sc), pct = $('.rpct', sc), pods = $$('.ipod', sc), rcap = $('.rcap', sc);
   let podTl = null;
   function setStep(i) {
     steps.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); b.setAttribute('aria-pressed', j === i); });
-    const sr = stageRect(steps[i]), cx = sr.x + sr.w / 2, first = !rbox._on; rbox._on = true;
-    if (first) gsap.set(rbox, { x: cx, y: 384 });
-    else { gsap.to(rbox, { x: cx, rotation: i * 90, duration: .6, ease: 'power3.inOut' }); gsap.fromTo(rbox, { y: 384 }, { keyframes: { y: [384, 330, 384], easeEach: 'power2.inOut' }, duration: .6 }); }
+    const first = !setStep._on; setStep._on = true;
     const act = (el, on) => { if (on && !first && !el.classList.contains('hot')) gsap.fromTo(el, { y: -30 }, { y: 0, duration: .6, ease: 'bounce.out' }); el.classList.toggle('hot', on); };
     act(bcubes[0], i <= 1); act(bcubes[1], i === 2 || i === 3); act(ocube, i === 6);
     const s = A.steps[i];
@@ -827,7 +714,6 @@ function tAtlas(q, c) {
     .from([$('.plabel', sc), $('.pdesc', sc)], { y: 20, autoAlpha: 0, stagger: .1, duration: .4 }, .15)
     .from($$('.techs .chip', sc), { scale: .4, autoAlpha: 0, stagger: .06, duration: .3, ease: 'back.out(3)' }, .3)
     .from(steps, { y: -70, autoAlpha: 0, stagger: .1, duration: .7, ease: 'bounce.out' }, .5)
-    .from(rbox, { autoAlpha: 0, scale: 0, duration: .4, ease: 'back.out(3)' }, 1.3)
     .from($$('.isopods .sg polygon', sc), { y: -30, autoAlpha: 0, stagger: .05, duration: .6, ease: 'expo.out' }, 1.5)
     .from(pods, { y: -130, autoAlpha: 0, stagger: { each: .12, grid: [2, 3], from: 'start' }, duration: .8, ease: 'bounce.out' }, 1.8)
     .from([...bcubes, ocube], { y: -130, autoAlpha: 0, stagger: .15, duration: .8, ease: 'bounce.out' }, 1.8)
@@ -986,79 +872,6 @@ function tExperience(q, c) {
   const pill = $('.xpill', sc);
   cursorToEl(c, tl, pill, 2.3); click(c, tl, pill, 2.8);
   setSelection(c, stageRect($('.xt', sc)), tl, 3.1);
-  return tl;
-}
-
-function tEdu(q, c) {
-  const tl = gsap.timeline(), sc = $('.edu', q), etl = $('.etl', sc), certs = $$('.cert', sc), stps = $$('.stp', sc);
-  const tread = $('.tread', sc), mass = $('.mass', sc), cube = $('.hcube', sc), eprog = $('.eprog', sc), cr = stageRect($('.climb', sc));
-  $$('.cbadge svg', sc).forEach(s => svgEl('circle', { class: 'orbit', cx: 50, cy: 50, r: 38 }, s));
-  gsap.set(certs, { transformPerspective: 1600, zIndex: i => 3 - i });
-  gsap.set(cube, { x: 0, y: 383 });
-
-  /* visitors can tilt the cards: the tilt lives on an inner layer so it never fights the timeline */
-  certs.forEach(card => {
-    const t = $('.tilt', card);
-    card.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      const r = card.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
-      t.style.setProperty('--ry', ((nx - .5) * 10).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - ny) * 8).toFixed(2) + 'deg');
-      t.style.setProperty('--mx', (nx * 100).toFixed(1) + '%'); t.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
-    });
-    card.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
-  });
-
-  tl.set(sc, { autoAlpha: 1 }, 0);
-  scramble(tl, $('.section-title', sc), .05, .9);
-  tl.fromTo(etl, { y: 90, rotationX: 24, transformPerspective: 1400, transformOrigin: '50% 100%', autoAlpha: 0 }, { y: 0, rotationX: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out' }, .2);
-  scramble(tl, $('.card-title', etl), .6, .6);
-  tl.from($('.card-sub', etl), { y: 14, autoAlpha: 0, duration: .45 }, .85);
-
-  /* ---- the climb: a cube rolls along the stair as the line draws under it ---- */
-  const p0 = .95;
-  tl.from(cube, { scale: 0, duration: .3, ease: 'back.out(3)' }, p0 - .15)
-    .from(tread, { strokeDashoffset: 1, duration: 2.5, ease: 'none' }, p0)
-    .to(cube, { x: 380, rotation: 360, duration: 1.02, ease: 'none' }, p0)
-    .to(cube, { y: 213, rotation: 450, duration: .46, ease: 'power2.inOut' }, p0 + 1.02)
-    .to(cube, { x: 750, rotation: 800, duration: 1.02, ease: 'none' }, p0 + 1.48)
-    .fromTo(mass, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .7, ease: 'expo.out', clearProps: 'clipPath' }, p0 + 1.05)
-    .from(eprog, { y: 20, autoAlpha: 0, duration: .5 }, p0 + 1.7);
-  stps.forEach((s, i) => {
-    const t = i ? p0 + 1.3 : p0 + .15, [gx, gy] = midOf($('.graphic', s));
-    tl.fromTo(s, { clipPath: 'inset(100% 0 0 0 round 20px)' }, { clipPath: 'inset(0% 0 0 0 round 20px)', duration: .7, ease: 'expo.out', clearProps: 'clipPath' }, t);
-    countNums(tl, $('.mono', s), t + .2, .9);
-    tl.from($('h3', s), { y: 22, autoAlpha: 0, duration: .5, ease: 'expo.out' }, t + .25)
-      .from($('p', s), { y: 14, autoAlpha: 0, duration: .45 }, t + .4)
-      .from($('.graphic', s), { scale: 2.4, rotation: -14, autoAlpha: 0, duration: .4, ease: 'power4.in' }, t + .35);
-    burst(tl, sc, gx, gy, t + .75, 12, i ? '' : 'b');
-  });
-  burst(tl, sc, cr.x + 750, cr.y + 213, p0 + 2.5, 16);
-  tl.fromTo($('.graphic', stps[1]), { boxShadow: '0 0 0 0 rgba(43,75,255,0)' }, { boxShadow: '0 0 0 10px rgba(43,75,255,.25)', duration: .4, yoyo: true, repeat: 1, immediateRender: false }, p0 + 2.5);
-
-  /* ---- certifications: stacked like a deck, dealt out, then scanned by a laser that reveals each card ---- */
-  certs.forEach((card, i) => {
-    const ct = $('.ctext', card), laser = $('.laser', card), H = 180, SW = .75, top = ct.offsetTop, h = ct.offsetHeight;
-    const ap = .55 + i * .1, dl = 1.6 + i * .28, sy = (1 - i) * 210 + i * 16, s = 1 - i * .04, rv = dl + .5;
-    const [bx, by] = midOf($('.cbadge', card));
-    tl.fromTo(card, { y: sy - 120, z: -i * 40 - 220, scale: s * .8, rotationZ: -i * 6, rotationX: 22, autoAlpha: 0 }, { y: sy, z: -i * 40, scale: s, rotationZ: -i * 2, rotationX: 10, autoAlpha: 1, duration: .7, ease: 'expo.out' }, ap)
-      .to(card, { y: 0, z: 0, scale: 1, rotationZ: 0, rotationX: 0, duration: .95, ease: 'expo.out' }, dl)
-      .from($('.ring', card), { strokeDashoffset: 1, duration: 1, ease: 'power2.out' }, dl + .2)
-      .from($('.cbadge span', card), { scale: 0, duration: .45, ease: 'back.out(3)' }, dl + .5)
-      .fromTo(ct, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(-10px -10px -10px -10px)', duration: h / H * SW, ease: 'none', clearProps: 'clipPath' }, rv + top / H * SW)
-      .set(laser, { autoAlpha: 1 }, rv).to(laser, { y: H - 3, duration: SW, ease: 'none' }, rv).set(laser, { autoAlpha: 0 }, rv + SW)
-      .fromTo($('.shn', card), { xPercent: -120 }, { xPercent: 420, duration: .9, ease: 'power2.inOut' }, rv + SW);
-    burst(tl, sc, bx, by, dl + 1.1, 12, i % 2 ? '' : 'b');
-  });
-
-  /* demo pointer tours the certifications */
-  certs.forEach((card, i) => {
-    const t = 4.7 + i * 1.1;
-    cursorToEl(c, tl, card, t - .5); click(c, tl, card, t);
-    tl.add(() => certs.forEach((x, j) => x.classList.toggle('on', j === i)), t + .1);
-  });
-  setSelection(c, stageRect(etl), tl, 4.7 + certs.length * 1.1, .5);
-  tl.add(() => certs.forEach(x => x.classList.remove('on')), 4.7 + certs.length * 1.1 + .9);
-  tl.reset = () => certs.forEach(x => x.classList.remove('on'));
   return tl;
 }
 
