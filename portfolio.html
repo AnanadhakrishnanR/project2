@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Anandhakrishnan R — Devops Engineer</title>
+<meta name="description" content="Portfolio of Anandhakrishnan R, Devops Engineer and DevOps Engineering Intern." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+<style>
+:root{--paper:#edf0f4;--ink:#000;--card:#fff;--blue:#2b4bff;--pink:#ff3d7f;--muted:#68707c;--tint:#f4f6f9;--dot:#c8ced7;--sh:#1a243322;--m:"Geist Mono",Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14161a;--ink:#f2f4f7;--card:#1e2128;--muted:#9aa3b0;--tint:#272b33;--dot:#2b3039;--sh:#0008}}
+:root[data-theme=dark]{--paper:#14161a;--ink:#f2f4f7;--card:#1e2128;--muted:#9aa3b0;--tint:#272b33;--dot:#2b3039;--sh:#0008}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Geist",Inter,Arial,sans-serif;background:radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/22px 22px var(--paper)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ---------- stage ---------- */
+.slide{position:relative;height:100vh;display:grid;place-items:center;background:radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/22px 22px var(--paper)}
+.stage-wrap{position:relative;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:top left;overflow:hidden}
+.chapter{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.chapter a,.chapter button,.chapter textarea,.chapter input{pointer-events:auto}
+.frame,.timecode{position:absolute;top:40px;z-index:20;font:16px/1 var(--m)}
+.frame{left:56px}.timecode{right:56px}
+.scene{position:absolute;inset:0}
+.scene.center{inset:auto;left:50%;top:50%;width:max-content;text-align:center}
+
+/* ---------- typography ---------- */
+.mono{font-family:var(--m);letter-spacing:-.04em}
+.blue{color:var(--blue)}.pink{color:var(--pink)}.muted{color:var(--muted)}
+.mask{overflow:hidden;display:inline-block;vertical-align:bottom}
+.kicker{font:24px/1 var(--m);color:var(--blue);letter-spacing:-.06em}
+.cmd{font:42px/1 var(--m);letter-spacing:-.07em}
+.caret{display:inline-block;width:5px;height:42px;margin-left:8px;vertical-align:-8px;background:var(--blue)}
+.version{font:18px/1 var(--m);margin-top:28px}
+.nameh{margin:0;font-size:190px;line-height:.9;font-weight:600;letter-spacing:-.09em;white-space:nowrap}
+.letters span{display:inline-block}
+.tagline{margin-top:30px;font:34px/1.2 var(--m);letter-spacing:-.06em}
+.rolling-line{margin-top:44px;font-size:60px;line-height:1;font-weight:600;letter-spacing:-.07em;white-space:nowrap}
+.rollbox{position:relative;display:inline-block;height:68px;overflow:hidden;padding:0 8px;border:4px solid var(--blue);vertical-align:-10px}
+.rollwords{position:absolute;left:8px;top:0}
+.rollwords span{display:block;width:max-content;height:68px}
+.section-title{position:absolute;left:100px;top:125px;font-size:28px;line-height:1;font-family:var(--m);letter-spacing:-.06em}
+.hero-foot{margin-top:46px;display:flex;gap:22px;align-items:center;justify-content:center}
+.status{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border:2px solid var(--ink);border-radius:30px;font:500 18px var(--m);letter-spacing:.02em}
+.status i{width:12px;height:12px;border-radius:50%;background:var(--blue);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #2b4bff33}}
+.btnx{display:inline-block;padding:13px 24px;border:2px solid var(--ink);border-radius:12px;background:none;color:inherit;font:22px var(--m);letter-spacing:-.05em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btnx:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btnx.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ---------- cards & panels ---------- */
+.panels{position:absolute;display:flex;gap:24px;left:100px;right:100px;top:200px}
+.card{background:var(--card);border-radius:30px;box-shadow:0 18px 36px var(--sh);padding:32px}
+.panel{position:relative;width:calc((100% - 48px)/3);height:420px}
+.card-title{font-size:39px;font-weight:600;letter-spacing:-.07em}
+.card-sub{margin:9px 0 26px;font:17px/1.35 var(--m);color:var(--muted);letter-spacing:-.06em}
+.chip-grid{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-width:118px;padding:12px 13px;background:var(--tint);border-radius:10px;font:14px/1.2 var(--m)}
+.chip b{display:block;font-size:18px;margin-top:5px;color:var(--ink)}
+.pill{display:inline-block;margin:6px 8px 6px 0;padding:12px 17px;border-radius:20px;border:2px solid var(--ink);font:15px var(--m);white-space:nowrap}
+.pill.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.partial{border-style:dashed}
+.pill.bad{border-color:var(--pink);color:var(--pink)}
+.lede{position:absolute;left:100px;top:660px;width:1720px;margin:0;font:500 32px/1.4 "Geist",Inter,Arial,sans-serif;letter-spacing:-.04em}
+.now-big{margin-top:20px;font:600 30px/1.15 "Geist",Inter,Arial,sans-serif;letter-spacing:-.06em}
+
+/* ---------- pipeline ---------- */
+.pipeline{position:absolute;left:100px;right:100px;top:300px;display:flex;justify-content:space-between}
+.pipe-line{position:absolute;left:225px;right:225px;top:67px;height:5px;background:var(--blue);transform-origin:left}
+.node{position:relative;width:330px;min-height:135px;background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:25px;z-index:1;font-size:26px;font-weight:600;letter-spacing:-.07em;transition:border-color .25s}
+.node small{display:block;margin-top:11px;color:var(--muted);font:14px/1.3 var(--m);font-weight:400;letter-spacing:-.04em}
+.node.hot{border-color:var(--pink)}
+.cap{position:absolute;left:100px;top:560px;font:22px var(--m);letter-spacing:-.05em;color:var(--blue)}
+.rhythm{position:absolute;left:210px;top:260px}
+.rhythm-line{height:140px;overflow:hidden;font-size:115px;line-height:.9;font-weight:600;letter-spacing:-.09em}
+.rhythm-line span,.rhythm-line small{display:inline-block}
+.rhythm-line small{color:var(--blue);font:20px var(--m);letter-spacing:-.06em}
+.pkt{position:absolute;left:0;top:0;width:18px;height:18px;margin-top:-9px;border-radius:4px}
+
+/* ---------- project scenes ---------- */
+.plabel{position:absolute;left:100px;top:178px;font:19px/1 var(--m);letter-spacing:-.06em;color:var(--muted)}
+.pdesc{position:absolute;left:100px;top:214px;width:1560px;margin:0;font:500 26px/1.35 "Geist",Inter,Arial,sans-serif;letter-spacing:-.03em}
+.techs{position:absolute;right:100px;top:164px;display:flex;gap:8px}
+.techs .chip{min-width:0;padding:8px 12px;font-size:14px;color:var(--ink)}
+.steps{position:absolute;left:100px;top:320px;width:1720px;display:flex;gap:16px}
+.slink{position:absolute;left:216px;top:382px;width:1488px;height:5px;background:var(--blue);transform-origin:left}
+.step{position:relative;z-index:1;width:232px;height:128px;padding:18px 20px;text-align:left;background:var(--card);border:3px solid var(--ink);border-radius:22px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,box-shadow .2s}
+.step .n{font:14px var(--m);color:var(--muted)}
+.step b{font-size:26px;letter-spacing:-.07em;font-weight:600}
+.step small{font:13px var(--m);color:var(--muted)}
+.step.done .n{color:var(--blue)}
+.step.on{border-color:var(--blue);box-shadow:0 0 0 6px #2b4bff22}
+.detail{position:absolute;left:100px;top:480px;width:1000px;height:340px;padding:36px}
+.dk{font:16px var(--m);color:var(--blue);letter-spacing:-.03em}
+.dt{margin:14px 0 18px;font-size:54px;line-height:1;font-weight:600;letter-spacing:-.07em}
+.dp{margin:0;font:500 28px/1.4 "Geist",Inter,Arial,sans-serif;letter-spacing:-.03em}
+.roll{position:absolute;left:1130px;top:480px;width:690px;height:340px}
+.roll .card-title{font-size:34px}
+.progress{height:14px;margin:23px 0 14px;background:var(--tint);border-radius:9px;overflow:hidden}
+.progress i{display:block;width:100%;height:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.progress.live i{width:35%;transform:none;animation:slide 2.4s ease-in-out infinite alternate}
+@keyframes slide{from{margin-left:0}to{margin-left:65%}}
+.pods{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0 14px}
+.pod{height:74px;border-radius:14px;border:3px solid var(--ink);display:grid;place-items:center;font:18px var(--m);background:var(--tint)}
+.pod[data-s=new]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pod[data-s=start]{border-style:dashed;border-color:var(--blue);color:var(--blue)}
+.seg{position:absolute;left:100px;top:304px;display:flex;gap:10px}
+.seg button{padding:12px 22px;border:2px solid var(--ink);border-radius:12px;background:none;color:var(--ink);font:20px var(--m);cursor:pointer}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.topo{position:absolute;left:100px;top:376px;width:1100px;height:520px;padding:0;overflow:hidden}
+.topo svg{display:block;width:1100px;height:520px}
+.topo polygon{stroke-linejoin:round}
+.topo .slab{fill:var(--tint);stroke:var(--ink);stroke-width:2}
+.topo .sub{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.topo .sub.pub{fill:#2b4bff18;stroke:var(--blue)}
+.topo .sg{fill:none;stroke:var(--pink);stroke-width:3;stroke-dasharray:8 8}
+.topo .ec2.top{fill:var(--blue);stroke:var(--blue)}.topo .ec2.lft{fill:#1f38c4;stroke:#1f38c4}.topo .ec2.rgt{fill:#3f5bff;stroke:#3f5bff}
+.topo .s3.top{fill:var(--pink);stroke:var(--pink)}.topo .s3.lft{fill:#c92b62;stroke:#c92b62}.topo .s3.rgt{fill:#ff6a9c;stroke:#ff6a9c}
+.topo text{font:14px var(--m);fill:var(--ink);letter-spacing:-.04em}
+.mods{position:absolute;left:1230px;top:304px;width:590px;height:360px;padding:24px 28px}
+.mods .card-title{font-size:28px}
+.mod{display:flex;justify-content:space-between;width:100%;margin-top:6px;padding:9px 12px;border:2px solid transparent;border-radius:10px;background:var(--tint);font:17px var(--m);cursor:pointer;text-align:left}
+.mod span{color:var(--muted)}
+.mod.on{border-color:var(--blue)}
+.mexp{margin:10px 0 0;font:15px/1.35 var(--m);color:var(--muted);min-height:42px}
+.plan{position:absolute;left:1230px;top:684px;width:590px;height:212px;padding:18px 26px;font:15px/1.4 var(--m);letter-spacing:-.03em;overflow:hidden}
+.plan span{display:block;white-space:pre}
+.plan .hd{color:var(--muted)}.plan .sm{color:var(--blue);margin-top:4px}
+.scnrow{position:absolute;left:100px;top:304px;width:1720px;display:flex;gap:20px}
+.scn{flex:1;height:96px;padding:0 28px;border:3px solid var(--ink);border-radius:22px;background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.scn b{font-size:30px;letter-spacing:-.07em;font-weight:600}
+.scn small{font:14px var(--m);color:var(--muted)}
+.scn.on{border-color:var(--pink);box-shadow:0 0 0 6px #ff3d7f22}
+.sflow{position:absolute;left:100px;top:430px;width:1720px;display:flex;justify-content:space-between}
+.sflow .pipe-line{left:180px;right:180px}
+.sflow .node{width:360px}
+.sflow .spk{background:var(--pink);top:67px;z-index:2;visibility:hidden}
+.cons{position:absolute;left:100px;top:600px;width:1000px;height:310px;padding:24px 30px}
+.chart{display:block;width:100%;height:120px;margin:8px 0}
+.chart .thr{stroke:var(--muted);stroke-width:2;stroke-dasharray:6 8}
+.spark{fill:none;stroke:var(--blue);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1}
+.logs{margin-top:6px}
+.lg{font:15px/1.5 var(--m);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inc{position:absolute;left:1130px;top:600px;width:690px;height:310px;padding:24px 32px}
+.it{margin:10px 0 8px;font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.07em}
+.ib{margin:0 0 12px;font:500 20px/1.4 "Geist",Inter,Arial,sans-serif;letter-spacing:-.02em}
+.iw{margin:0;font:15px/1.45 var(--m);color:var(--muted)}
+
+/* ---------- experience / education ---------- */
+.xmain{position:absolute;left:100px;top:230px;width:1000px;height:560px;padding:44px}
+.xt{margin:18px 0 22px;font-size:70px;line-height:1;font-weight:600;letter-spacing:-.07em}
+.dot{display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:#fff;animation:pulse 1.6s ease-in-out infinite}
+.xd{margin:26px 0 34px;font:500 30px/1.4 "Geist",Inter,Arial,sans-serif;letter-spacing:-.03em}
+.xside{position:absolute;left:1130px;top:230px;width:690px;height:560px}
+
+.rbox{position:absolute;left:0;top:0;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:8px;background:var(--pink);box-shadow:0 6px 14px #ff3d7f66}
+.sflow .spk{width:28px;height:28px;margin-top:-14px;border-radius:7px;box-shadow:0 6px 14px #ff3d7f66}
+
+.isopods{position:absolute;right:8px;top:12px;width:360px;height:300px;overflow:visible;pointer-events:none}
+.iso2{left:0;right:auto;top:0;width:580px;height:330px}
+.isopods polygon{stroke-linejoin:round;transition:fill .35s}
+.isopods .slab{stroke:var(--ink);stroke-width:2}.isopods .slab.t{fill:var(--tint)}.isopods .slab.l,.isopods .slab.r{fill:var(--card)}
+.isopods .t{fill:#2b4bff}.isopods .l{fill:#1f38c4}.isopods .r{fill:#3f5bff}
+.isopods .slab.t{fill:var(--tint)}.isopods .slab.l,.isopods .slab.r{fill:var(--card)}
+.ipod[data-s=new] .t,.icube.hot .t{fill:#ff3d7f}.ipod[data-s=new] .l,.icube.hot .l{fill:#c92b62}.ipod[data-s=new] .r,.icube.hot .r{fill:#ff6a9c}
+.ipod[data-s=start] .t{fill:#9fb0ff}.ipod[data-s=start] .l{fill:#7c91f5}.ipod[data-s=start] .r{fill:#b5c2ff}
+.isopods text{font:600 12px var(--m);fill:#fff;text-anchor:middle;letter-spacing:-.04em}
+.detail{top:470px;width:1100px;height:170px;padding:20px 36px}.dt{margin:6px 0 8px;font-size:40px}.dp{font-size:20px}
+.roll{left:1230px;top:470px;width:590px;height:170px;padding:20px 32px}.roll .card-sub,.rcap{display:none}.roll .card-title{font-size:30px}.roll .progress{margin:16px 0 10px}
+.isobig{position:absolute;left:100px;top:660px;width:1720px;height:300px;padding:0;overflow:hidden}
+.isopods.ibig{left:0;right:auto;top:0;width:1720px;height:300px}
+.bcube.hot .t,.ocube.hot .t{fill:#ff3d7f}.bcube.hot .l,.ocube.hot .l{fill:#c92b62}.bcube.hot .r,.ocube.hot .r{fill:#ff6a9c}
+.isoc{position:absolute;left:690px;top:600px;width:580px;height:330px;padding:0;overflow:hidden}
+.cons{width:570px;height:330px}.inc{left:1290px;width:530px;height:330px}
+.cons .chart,.cons .logs{width:510px}
+/* ---------- end card ---------- */
+.end-copy{position:absolute;left:140px;top:245px}
+.small-end{font-size:120px;font-weight:600;letter-spacing:-.09em;line-height:.8}
+.big-end{font-size:250px;font-weight:600;letter-spacing:-.11em;line-height:.78}
+.contact-row{display:flex;gap:44px;margin-top:70px}
+.underlink{font:25px var(--m);border-bottom:3px solid var(--ink);display:inline-block;padding-bottom:6px;color:inherit;text-decoration:none;cursor:pointer;transition:color .2s,border-color .2s}
+a.underlink:hover,a.underlink:focus-visible{color:var(--blue);border-bottom-color:var(--blue)}
+.flood{position:absolute;inset:0;background:var(--blue);transform-origin:left;z-index:50}
+
+/* ---------- demo cursor + selection ---------- */
+.cursor{position:absolute;z-index:100;left:1030px;top:560px;width:36px;height:48px;pointer-events:none}
+.arrow{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:38px solid var(--ink);transform:rotate(-38deg);filter:drop-shadow(0 2px 0 var(--card))}
+.cursor-tag{position:absolute;top:35px;left:19px;padding:6px 9px;border-radius:8px;color:#fff;background:var(--pink);font:13px var(--m)}
+.selection{position:absolute;left:0;top:0;z-index:90;width:160px;height:80px;border:3px solid var(--blue);pointer-events:none}
+.selection:before,.selection:after{content:"";position:absolute;width:12px;height:12px;background:var(--blue);top:-7px}
+.selection:before{left:-7px}.selection:after{right:-7px}
+.handle-bottom:before,.handle-bottom:after{content:"";position:absolute;width:12px;height:12px;background:var(--blue);bottom:-7px}
+.handle-bottom:before{left:-7px}.handle-bottom:after{right:-7px}
+.dimension{position:absolute;right:-2px;top:-34px;background:var(--blue);color:#fff;padding:6px 8px;white-space:nowrap;font:12px var(--m)}
+
+/* ---------- page chrome ---------- */
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--blue);z-index:200}
+#nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:200}
+#nav button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font:12px var(--m)}
+#nav button i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);transition:.2s}
+#nav button span{opacity:0;transform:translateX(6px);transition:.2s;padding:4px 9px;border-radius:6px;background:var(--card);box-shadow:0 4px 14px #0002}
+#nav button:hover span,#nav button:focus-visible span,#nav button.on span{opacity:1;transform:none}
+#nav button.on i{background:var(--blue);border-color:var(--blue);transform:scale(1.35)}
+#nav button:focus-visible i{outline:2px solid var(--blue);outline-offset:3px}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;padding:8px 16px;border-radius:20px;background:var(--ink);color:var(--paper);font:14px var(--m);animation:bob 1.4s ease-in-out infinite;transition:opacity .3s}
+#hint.hide{opacity:0;pointer-events:none}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:150;padding:9px 18px;border-radius:22px;background:var(--ink);color:var(--paper);white-space:nowrap;font:14px var(--m);opacity:0;pointer-events:none;transition:opacity .6s}
+.cue.on{opacity:.92;animation:bob 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.cue.on,#hint,.status i,.dot,.progress.live i{animation:none}}
+#top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:210;display:flex;gap:4px;align-items:center;padding:6px 8px;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:0 10px 26px var(--sh);font:14px var(--m)}
+#top .logo{padding:0 10px 0 6px;color:var(--blue);font-weight:600;font-size:17px;letter-spacing:-.08em}
+#top a,#top button{padding:7px 11px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+#top a:hover,#top button:hover{background:var(--tint)}
+#top kbd{font:500 12px var(--m);padding:2px 6px;border:2px solid var(--muted);border-radius:6px;color:var(--muted)}
+@media(max-width:700px){#top a{display:none}}
+.foot{padding:26px 5vw 34px;text-align:center;font:14px var(--m);color:var(--muted)}
+.foot a{color:inherit;margin:0 10px}
+.foot a:hover{color:var(--blue)}
+#pal{position:fixed;inset:0;z-index:300;display:none;background:#0006}
+#pal .box{position:absolute;left:50%;top:16vh;transform:translateX(-50%);width:min(620px,92vw);padding:14px;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 30px 80px #0008}
+#palIn{width:100%;padding:14px 16px;border:0;border-bottom:2px solid var(--tint);background:none;color:var(--ink);font:18px var(--m);outline:0}
+#palList{list-style:none;margin:8px 0 0;padding:0;max-height:46vh;overflow:auto}
+#palList button{display:flex;justify-content:space-between;width:100%;padding:11px 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:16px var(--m);text-align:left;cursor:pointer}
+#palList button.on,#palList button:hover{background:var(--blue);color:#fff}
+#palList .none{padding:14px;font:16px var(--m);color:var(--muted)}
+.fake-cursor,.fake-cursor *{cursor:none!important}
+.me{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;visibility:hidden;opacity:0}
+.me .cursor-tag{background:var(--blue)}
+
+/* ---------- premium motion layers: About · Education · How I work ---------- */
+.fx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+.fx-net path{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:1 2;opacity:.3}
+.fx-net circle{fill:var(--blue);opacity:.55}.fx-net circle.p{fill:var(--pink);opacity:.85}
+.panel{overflow:hidden}
+.glare{position:absolute;inset:0;left:-100%;pointer-events:none;z-index:4;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%)}
+.lede .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em 0 .18em;margin:-.05em 0 -.18em}
+.lede .w>span{display:inline-block}
+.lede .hl>span{background:linear-gradient(var(--blue),var(--blue)) 0 100%/var(--u,0%) 5px no-repeat}
+.lede-rule{position:absolute;left:100px;top:638px;width:1720px;height:3px;border-radius:2px;pointer-events:none;transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--pink))}
+.spark{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;background:var(--pink);pointer-events:none;z-index:60;visibility:hidden}
+.spark.b{background:var(--blue)}
+.orbit{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:2 7;transform-origin:50px 50px;animation:spin 16s linear infinite;opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beam{position:absolute;left:0;top:0;width:260px;height:1080px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(43,75,255,.18),transparent)}
+.trace{position:absolute;left:-3px;top:-3px;pointer-events:none;overflow:visible}
+.trace rect{fill:none;stroke:var(--blue);stroke-width:4;stroke-dasharray:1 2;stroke-linecap:round}
+.nrip{position:absolute;inset:-3px;border:4px solid var(--blue);border-radius:25px;opacity:0;pointer-events:none}
+.floop,.fhead{fill:none;stroke:var(--blue);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.floop{stroke-width:3}.fhead{stroke-width:4}
+.runner{fill:var(--pink);opacity:0}
+.iris{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border:8px solid var(--blue);border-radius:50%;pointer-events:none}
+.rhythm-line{position:relative}
+.wbar{position:absolute;inset:0;z-index:3;pointer-events:none}
+.arc{fill:none;stroke-width:12;stroke-linecap:round;stroke-dasharray:1 2}
+.arc.a0{stroke:var(--blue)}.arc.a1{stroke:var(--pink)}.arc.a2{stroke:var(--ink)}
+.rd{stroke:var(--card);stroke-width:4}.rd.a0{fill:var(--blue)}.rd.a1{fill:var(--pink)}.rd.a2{fill:var(--ink)}
+.tick{stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.7}
+.dash{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 12;opacity:.7}
+.core{fill:var(--pink)}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+
+/* ---------- education + certifications (v2: stair climb + card deck) ---------- */
+.etl{position:absolute;left:100px;top:230px;width:840px;height:600px;padding:34px 40px;overflow:hidden}
+.climb{position:relative;width:760px;height:400px;margin-top:12px}
+.stair{position:absolute;left:0;top:0;width:760px;height:400px;overflow:visible;pointer-events:none}
+.tread{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;filter:drop-shadow(0 0 8px #2b4bff88)}
+.mass{position:absolute;left:380px;top:230px;width:380px;height:170px;background:repeating-linear-gradient(135deg,var(--tint) 0 10px,transparent 10px 20px)}
+.stp{position:absolute;width:356px;height:200px;padding:16px 18px;border-radius:20px;background:var(--tint)}
+.stp.s0{left:0;top:190px}.stp.s1{left:396px;top:20px}
+.stp .sh{display:flex;justify-content:space-between;align-items:flex-start}
+.stp h3{margin:10px 0 6px;font-size:32px;line-height:1.05;letter-spacing:-.07em}
+.stp p{margin:0;font:15px/1.35 var(--m)}
+.graphic{min-width:84px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--card);text-align:center;font:600 20px/1.1 var(--m);letter-spacing:-.05em}
+.hcube{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:7px;z-index:4;background:var(--pink);box-shadow:0 6px 14px #ff3d7f66}
+.eprog{position:absolute;left:400px;top:262px;width:340px}
+.eprog .progress{margin:0 0 10px;background:var(--card)}
+.certs{position:absolute;left:980px;top:230px;width:840px}
+.cert{position:relative;height:180px;margin-bottom:30px;padding:0;overflow:hidden;pointer-events:auto;transition:box-shadow .25s}
+.cert:hover,.cert.on{box-shadow:0 0 0 5px var(--blue),0 18px 36px var(--sh)}
+.tilt{position:absolute;inset:0;padding:0 36px 0 210px;display:flex;flex-direction:column;justify-content:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.cert h3{margin:6px 0 4px;font-size:28px;line-height:1.1;letter-spacing:-.07em}
+.cert p{margin:0;font:15px var(--m);color:var(--muted)}
+.cbadge{position:absolute;left:34px;top:20px;width:140px;height:140px;display:grid;place-items:center;text-align:center;font:600 26px/1.15 var(--m);letter-spacing:-.05em}
+.cbadge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 2}
+.cred{display:inline-block;margin-top:8px;font:16px var(--m);color:inherit;text-decoration:none;border-bottom:2px solid var(--ink)}
+.cred:hover{color:var(--blue);border-color:var(--blue)}
+.shn{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,#2b4bff33,transparent);pointer-events:none}
+.laser{position:absolute;left:0;right:0;top:0;height:3px;opacity:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,transparent,var(--blue) 20%,var(--pink) 80%,transparent);box-shadow:0 0 18px 4px #2b4bff88}
+.spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(43,75,255,.16),transparent 70%)}
+.cert:hover .spot,.cert.on .spot{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     CONFIG — every piece of content lives here. Edit this one block.
+     Anything marked PLACEHOLDER is a stand-in, replace before publishing.
+     ===================================================================== -->
+<script id="config">
+const CONFIG = {
+  name: 'Anandhakrishnan R',
+  role: 'Devops Engineer | DevOps Engineering Intern',
+  tagline: 'I make infrastructure behave before it gets the chance to misbehave.',
+  status: 'BUILDING RELIABLE SYSTEMS',
+  version: 'v1.0 · portfolio',
+  rollWords: ['pipelines', 'clusters', 'platforms', 'workflows'],
+
+  // PLACEHOLDER contact details
+  location: 'City, Country',
+  email: 'hello@example.com',
+  links: {
+    github:   'https://github.com/example',                      // PLACEHOLDER
+    linkedin: 'https://linkedin.com/in/example',                 // PLACEHOLDER
+    resume:   'https://example.com/anandhakrishnan-r-resume.pdf',// PLACEHOLDER
+    email:    'mailto:hello@example.com'                         // PLACEHOLDER
+  },
+
+  about: 'I am Anandhakrishnan R, a Devops Engineer focused on the systems behind reliable software delivery. I am currently building practical experience as a DevOps Engineering Intern at Web Castle, with interests spanning cloud infrastructure, Kubernetes, infrastructure as code, CI/CD, and platform reliability. I enjoy turning complex delivery workflows into repeatable, observable, and resilient systems.',
+  focus: [['Cloud', 'Infrastructure'], ['Containers', 'Kubernetes'], ['IaC', 'Reviewable'], ['Delivery', 'CI/CD'], ['Platform', 'Reliability']],
+  approach: ['repeatable', 'observable', 'resilient'],
+
+  how: [
+    ['Define', 'infrastructure as code'],
+    ['Deliver', 'CI/CD · GitOps'],
+    ['Run', 'containers · Kubernetes'],
+    ['Observe', 'metrics · logs · alerts']
+  ],
+  howCaption: '// the systems behind reliable software delivery',
+  rhythm: [['Defines it.', '// as code'], ['Ships it.', '// repeatably'], ['Watches it.', '// observably']],
+
+  experience: {
+    company: 'Web Castle',
+    role: 'DevOps Engineering Intern',
+    status: 'Active Intern',
+    desc: 'Supporting hands-on learning and implementation across DevOps practices, cloud tooling, deployment workflows, infrastructure automation, and containerized environments.',
+    areas: [['Practice', 'DevOps practices'], ['Tooling', 'Cloud tooling'], ['Delivery', 'Deployment workflows'], ['Automation', 'Infrastructure automation'], ['Runtime', 'Containerized environments']]
+  },
+
+  education: [
+    { kind: 'Education · Ongoing', title: 'Master of Computer Applications', place: 'SRM Institute of Science and Technology', years: '2025–2027', badge: 'MCA' },
+    { kind: 'Education', title: 'Bachelor of Computer Applications', place: 'Mahatma Gandhi University', years: '2022–2025', badge: 'BCA' },
+    { kind: 'Certification', title: 'Certified Kubernetes Administrator', place: 'CKA', badge: 'CKA', credential: 'https://example.com/credential/cka' },                       // PLACEHOLDER
+    { kind: 'Certification', title: 'AWS Certified Solutions Architect – Associate', place: 'AWS', badge: 'AWS\nSAA', credential: 'https://example.com/credential/aws-saa' },  // PLACEHOLDER
+    { kind: 'Certification', title: 'HashiCorp Certified: Terraform Associate', place: 'HashiCorp', badge: 'TF\nAssoc', credential: 'https://example.com/credential/terraform' } // PLACEHOLDER
+  ],
+
+  projects: {
+    atlas: {
+      title: 'Atlas: Kubernetes Delivery Platform',
+      badge: 'Technical Portfolio Project',
+      note: 'explanatory simulation, not a live deployment',
+      desc: 'A GitOps-oriented Kubernetes delivery workflow designed to bring application releases, environment configuration, and deployment visibility into one controlled path.',
+      tech: ['Kubernetes', 'Argo CD', 'Helm', 'Docker', 'GitHub Actions', 'Prometheus'],
+      steps: [
+        { s: 'Commit', t: 'Git', long: 'Commit', text: 'A change lands in Git. The repository is the single source of truth for the application and its environment configuration.' },
+        { s: 'Validate', t: 'GitHub Actions', long: 'GitHub Actions validation', text: 'The pipeline lints, tests and validates the change before anything is built. A failure stops the release here.' },
+        { s: 'Image', t: 'Docker', long: 'Container image', text: 'A versioned container image is built and tagged to the commit, so every release can be traced back to its source.' },
+        { s: 'Helm release', t: 'Helm', long: 'Helm release', text: 'Helm renders the chart with environment-specific values into a declarative release.' },
+        { s: 'Argo CD sync', t: 'Argo CD', long: 'Argo CD sync', text: 'Argo CD compares the desired state in Git with the cluster and syncs the difference.' },
+        { s: 'Rollout', t: 'Kubernetes', long: 'Kubernetes rollout', text: 'Pods roll out gradually. New pods start, pass readiness checks, and replace the old ones.' },
+        { s: 'Health check', t: 'Prometheus', long: 'Prometheus health check', text: 'Prometheus metrics confirm the release is healthy. A bad signal is the cue to pause or roll back.' }
+      ]
+    },
+    terraform: {
+      title: 'Terraform Cloud Foundation',
+      badge: 'Technical Portfolio Project',
+      note: 'visual demonstration, not live cloud status',
+      desc: 'An infrastructure-as-code blueprint for provisioning a secure, repeatable cloud foundation with environment-aware configuration and reviewable change workflows.',
+      tech: ['Terraform', 'AWS', 'IAM', 'VPC', 'EC2', 'S3', 'GitHub Actions'],
+      // illustrative values used only by the visual demo
+      envs: {
+        dev:  { label: 'Development', az: 1, ec2: 1, type: 't3.micro',  s3res: 2 },
+        stg:  { label: 'Staging',     az: 2, ec2: 2, type: 't3.small',  s3res: 2 },
+        prod: { label: 'Production',  az: 3, ec2: 3, type: 't3.medium', s3res: 3 }
+      },
+      modules: [
+        { k: 'vpc', n: 'module.vpc', tag: 'network', text: 'Creates the isolated network boundary that every other resource lives in.' },
+        { k: 'subnets', n: 'module.subnets', tag: 'tiers', text: 'Splits the network into public and private tiers across availability zones.' },
+        { k: 'security', n: 'module.security', tag: 'boundaries', text: 'Security groups and IAM roles keep traffic and permissions to what each tier needs.' },
+        { k: 'compute', n: 'module.compute', tag: 'ec2', text: 'EC2 instances in private subnets, sized per environment through variables.' },
+        { k: 'storage', n: 'module.storage', tag: 's3', text: 'S3 storage with settings that vary by environment, such as versioning.' }
+      ]
+    },
+    sentinel: {
+      title: 'Sentinel: Observability and Incident Lab',
+      badge: 'Technical Portfolio Project',
+      note: 'simulated scenarios, no real incident data',
+      desc: 'A practical observability architecture that connects metrics, logs, alerting, and incident context for faster infrastructure troubleshooting.',
+      tech: ['Prometheus', 'Grafana', 'Loki', 'Alertmanager', 'Kubernetes'],
+      path: [['Metric anomaly', 'Prometheus'], ['Alert rule', 'Alertmanager'], ['Dashboard signal', 'Grafana'], ['Incident context', 'Loki + labels']],
+      why: 'Observability shortens diagnosis by putting the alert, the dashboard and the logs in one chain. The first question becomes "what changed?" instead of "where do I even look?"',
+      scenarios: [
+        { key: 'latency', label: 'Elevated latency', sub: 'p95 climbs on demo-api',
+          states: ['p95 latency above baseline', 'Rule HighP95Latency fires', 'Latency panel turns red', 'Alert links panel + logs'],
+          logs: ['level=warn svc=demo-api upstream timeout after 2s', 'level=warn svc=demo-api slow response path=/orders', 'level=info svc=demo-api retry budget mostly used'],
+          title: 'demo-api is responding slowly',
+          text: 'The latency alert fired for demo-api and its logs show upstream timeouts. Start with the dependency, not the pod.',
+          path: 'M0 90 L90 88 L180 92 L270 89 L360 91 L450 82 L540 46 L630 28 L720 32 L810 24 L920 26', thr: 52 },
+        { key: 'pod', label: 'Failed pod', sub: 'a pod restarts repeatedly',
+          states: ['Restart count keeps rising', 'Rule PodCrashLooping fires', 'Pod status shows CrashLoop', 'Alert links pod + last logs'],
+          logs: ['level=error svc=demo-api container exited code=137', 'level=warn kubelet back-off restarting container', 'level=info svc=demo-api starting up'],
+          title: 'One demo-api pod keeps restarting',
+          text: 'The alert points at a single crash-looping pod, and the logs from its previous run show why it exited.',
+          path: 'M0 104 L180 104 L180 84 L360 84 L360 60 L540 60 L540 36 L720 36 L720 16 L920 16', thr: 66 },
+        { key: 'cpu', label: 'CPU saturation', sub: 'a worker hits its CPU limit',
+          states: ['CPU usage near its limit', 'Rule CPUThrottlingHigh fires', 'CPU panel saturates', 'Alert links panel + throttling'],
+          logs: ['level=info svc=demo-worker queue depth rising', 'level=warn svc=demo-worker handler slower than usual', 'level=info cgroup cpu throttling observed'],
+          title: 'demo-worker is CPU throttled',
+          text: 'The worker is running at its CPU limit while work piles up. Scaling out or raising the limit is the next question.',
+          path: 'M0 100 L120 96 L240 88 L360 74 L480 56 L600 40 L720 28 L800 26 L920 26', thr: 34 }
+      ]
+    }
+  },
+
+};
+</script>
+
+<header id="top"></header>
+<main id="site"></main>
+<footer class="foot" id="foot"></footer>
+<div id="pal" aria-hidden="true"><div class="box" role="dialog" aria-label="Command palette"><input id="palIn" placeholder="Jump to a section or run a command…" aria-label="Command palette search" autocomplete="off" /><ul id="palList"></ul></div></div>
+
+<script>
+if (!window.gsap) throw new Error('GSAP failed to load. Check your internet connection or the <script> URLs.');
+if (window.TextPlugin) gsap.registerPlugin(TextPlugin); else console.error('TextPlugin failed to load - typing effects will not work.');
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const C = CONFIG, BLUE = '#2b4bff', PINK = '#ff3d7f', ROLL_PAD = 24;
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad2 = n => String(n).padStart(2, '0');
+const ext = (href, txt, cls = '') => `<a class="btnx ${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">${txt}</a>`;
+const chipsOf = a => a.map(x => `<span class="chip">${esc(x[0])}<b>${esc(x[1])}</b></span>`).join('');
+const techsOf = a => `<div class="techs">${a.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`;
+
+/* scale every 1920x1080 stage to fit the screen */
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $$('.stage-wrap').forEach(w => { w.style.width = 1920 * k + 'px'; w.style.height = 1080 * k + 'px'; $('.stage', w).style.transform = `scale(${k})`; });
+}
+
+/* ------------------------------------------------------------------
+   Helpers (same motion vocabulary as the reference pages)
+------------------------------------------------------------------ */
+function stageRect(el) {
+  let x = 0, y = 0, node = el;
+  while (node && !node.classList.contains('stage')) {
+    x += node.offsetLeft; y += node.offsetTop;
+    if (node.classList.contains('center')) { x -= node.offsetWidth / 2; y -= node.offsetHeight / 2; }
+    const parent = node.offsetParent;
+    if (parent && !parent.classList.contains('stage')) { x += parent.clientLeft; y += parent.clientTop; }
+    node = parent;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+const ctxOf = q => { const st = q.parentNode; return { sel: $('.selection', st), dim: $('.dimension', st), cur: $('.cursor', st) }; };
+function setSelection(c, rect, tl, time, duration = .45) {
+  const x = rect.x - 10, y = rect.y - 10, w = rect.w + 20, h = rect.h + 20;
+  tl.set(c.dim, { textContent: `${Math.round(w)} × ${Math.round(h)}` }, time)
+    .to(c.sel, { autoAlpha: 1, duration: .15 }, time)
+    .to(c.sel, { x, y, width: w, height: h, duration, ease: 'expo.out' }, time)
+    .to(c.sel, { autoAlpha: 0, duration: .2 }, time + .8);
+}
+const cursorTo = (c, tl, x, y, time, d = .45) => tl.to(c.cur, { x: x - 1030, y: y - 560, duration: d, ease: 'expo.out' }, time);
+function cursorToEl(c, tl, el, time, d = .45) { const r = stageRect(el); cursorTo(c, tl, r.x + r.w / 2, r.y + r.h / 2, time, d); }
+function click(c, tl, target, time) {
+  tl.to(target, { scale: .92, duration: .1 }, time).to(target, { scale: 1, duration: .35, ease: 'back.out(4)' }, time + .1)
+    .to(c.cur, { scale: .78, duration: .08 }, time).to(c.cur, { scale: 1, duration: .25, ease: 'back.out(3)' }, time + .08);
+}
+function typeIn(tl, el, duration, at) { const rect = stageRect(el); tl.from(el, { text: '', duration, ease: 'none' }, at); return rect; }
+function splitLetters(el) { el.innerHTML = [...el.textContent].map(ch => `<span>${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join(''); return $$('span', el); }
+function rollWords(tl, scope, times, d) {
+  const box = $('.rollbox', scope), words = $('.rollwords', scope);
+  const widths = $$('.rollwords > span', scope).map(s => s.offsetWidth + ROLL_PAD);
+  gsap.set(box, { width: widths[widths.length - 1] });
+  const finalRect = stageRect(box);
+  gsap.set(box, { width: widths[0] });
+  times.forEach((t, i) => { tl.to(words, { y: -68 * (i + 1), duration: d }, t).to(box, { width: widths[i + 1], duration: d }, t); });
+  return finalRect;
+}
+function packets(tl, sc, y, x0, x1, color, t, n, dur = .7) {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'), s = t + i * .32;
+    p.className = 'pkt'; p.style.background = color; sc.appendChild(p);
+    gsap.set(p, { x: x0, y, autoAlpha: 0 });
+    tl.set(p, { autoAlpha: 1 }, s).to(p, { x: x1, duration: dur, ease: 'none' }, s).set(p, { autoAlpha: 0 }, s + dur);
+  }
+}
+function wipe(tl, f, scene) {
+  tl.set(f, { scaleX: 0, transformOrigin: 'left' }).to(f, { scaleX: 1, duration: .3 }, 0)
+    .set(scene, { autoAlpha: 1 }, .3).set(f, { transformOrigin: 'right' }, .3).to(f, { scaleX: 0, duration: .3 }, .3);
+}
+const titleOf = t => `<div class="section-title">/* ${esc(t)} */</div>`;
+const projHead = p => `${titleOf(p.title)}<div class="plabel">// ${esc(p.badge)} · ${esc(p.note)}</div>${techsOf(p.tech)}<p class="pdesc">${esc(p.desc)}</p>`;
+
+/* ------------------------------------------------------------------
+   Slide markup (all generated from CONFIG)
+------------------------------------------------------------------ */
+const A = C.projects.atlas, T = C.projects.terraform, S = C.projects.sentinel, X = C.experience;
+const CHAPTERS = ['Home', 'About', 'Education', 'Systems', 'Experience', 'Contact'];
+const EDU = C.education.filter(e => /^Education/.test(e.kind)).reverse(), CERTS = C.education.filter(e => e.kind === 'Certification');
+
+const SL = [
+  { id: 'hero', ch: 0, title: 'Meet Anandhakrishnan', build: tHero, html: `
+    <div class="scene intro-open center"><div class="cmd"><span class="typed">$ whoami --f Devops Engineer</span><i class="caret"></i></div><div class="version">${esc(C.version)}</div></div>
+    <div class="scene intro-hero center">
+      <div class="kicker">// ${esc(C.role)}</div>
+      <h1 class="nameh letters" aria-label="${esc(C.name)}">${esc(C.name)}</h1>
+      <div class="tagline">${esc(C.tagline)}</div>
+      <div class="rolling-line">Building reliable <span class="rollbox"><span class="rollwords">${C.rollWords.map(w => `<span>${esc(w)}</span>`).join('')}</span></span></div>
+      <div class="hero-foot"><span class="status"><i></i>${esc(C.status)}</span>${ext(C.links.github, 'GitHub ↗', 'gh')}${ext(C.links.linkedin, 'LinkedIn ↗')}<a class="btnx" href="${esc(C.links.resume)}" target="_blank" rel="noopener noreferrer" download data-placeholder="true">Resume ↓</a></div>
+    </div>` },
+
+  { id: 'about', ch: 1, title: 'Who I am', build: tAbout, html: `
+    <div class="scene about">${titleOf('About')}
+      <div class="panels">
+        <article class="card panel"><div class="card-title">Focus</div><div class="card-sub">Where I work</div><div class="chip-grid">${chipsOf(C.focus)}</div></article>
+        <article class="card panel"><div class="card-title">Now</div><div class="card-sub">Currently</div><span class="pill ok now-pill">${esc(X.status)}</span><div class="now-big">${esc(X.role)}<br><span class="blue">${esc(X.company)}</span></div></article>
+        <article class="card panel"><div class="card-title">Approach</div><div class="card-sub">How I like systems</div>${C.approach.map((a, i) => `<span class="pill ${i === 0 ? 'ok' : i === 1 ? 'partial' : ''}">${esc(a)}</span>`).join('')}</article>
+      </div>
+      <p class="lede">${esc(C.about)}</p>
+    </div>` },
+
+  { id: 'education', ch: 2, title: 'Education & certifications', build: tEdu, html: `
+    <div class="scene edu">${titleOf('Education & Certifications')}
+      <article class="card etl"><div class="card-title">Education</div><div class="card-sub">Academic path</div>
+        <div class="climb">
+          <div class="mass"></div>
+          <svg class="stair" viewBox="0 0 760 400" aria-hidden="true"><path class="tread" pathLength="1" d="M0 400H380V230H760"/></svg>
+          ${EDU.map((e, i) => `<div class="stp s${i}"><div class="sh"><div class="mono blue">${esc(e.years)}${/Ongoing/.test(e.kind) ? ' · ongoing' : ''}</div><div class="graphic">${esc(e.badge)}</div></div><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p></div>`).join('')}
+          <i class="hcube"></i>
+          <div class="eprog"><div class="progress live"><i></i></div><div class="mono muted">// MCA in progress</div></div>
+        </div>
+      </article>
+      <div class="certs">${CERTS.map(e => `<article class="card cert" tabindex="0"><div class="tilt"><div class="cbadge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="46" pathLength="1"/></svg><span>${esc(e.badge).replace(/\n/g, '<br>')}</span></div><div class="ctext"><div class="mono blue">${esc(e.kind)}</div><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p><a class="cred" href="${esc(e.credential)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">View credential ↗</a></div><i class="spot"></i></div><i class="laser"></i><i class="shn"></i></article>`).join('')}</div>
+    </div>` },
+
+  { id: 'how', ch: 3, title: 'How I work', build: tHow, html: `
+    <div class="scene hood">${titleOf('How I Work')}
+      <div class="pipeline"><i class="pipe-line"></i>${C.how.map(n => `<div class="node">${esc(n[0])}<small>${esc(n[1])}</small></div>`).join('')}</div>
+      <div class="cap">${esc(C.howCaption)}</div>
+    </div>
+    <div class="scene rh"><div class="rhythm">${C.rhythm.map(r => `<div class="rhythm-line"><span>${esc(r[0])}</span> <small>${esc(r[1])}</small></div>`).join('')}</div></div>` },
+
+  { id: 'atlas', ch: 3, title: 'Atlas', build: tAtlas, html: `
+    <div class="scene proj atlas">${projHead(A)}
+      <i class="slink"></i><i class="rbox"></i>
+      <div class="steps" role="group" aria-label="Delivery steps">${A.steps.map((s, i) => `<button type="button" class="step" data-i="${i}" aria-pressed="false"><span class="n">0${i + 1}</span><b>${esc(s.s)}</b><small>${esc(s.t)}</small></button>`).join('')}</div>
+      <article class="card detail" aria-live="polite"><div class="dk"></div><div class="dt"></div><p class="dp"></p></article>
+      <article class="card roll"><div class="card-title">Rollout</div><div class="card-sub" id="rsub">Release progress</div><div class="progress"><i></i></div><div class="mono"><span class="rpct blue">0%</span></div><div class="mono muted rcap">// simulated pods, not live cluster data</div></article>
+      <article class="card isobig"><svg class="isopods ibig" viewBox="0 0 1720 300" aria-hidden="true"></svg></article>
+    </div>` },
+
+  { id: 'terraform', ch: 3, title: 'Terraform Cloud Foundation', build: tTerraform, html: `
+    <div class="scene proj tf">${projHead(T)}
+      <div class="seg" role="group" aria-label="Environment">${Object.entries(T.envs).map(([k, e]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(e.label)}</button>`).join('')}</div>
+      <article class="card topo"><svg id="topo" viewBox="0 0 1100 520" role="img" aria-label="Simulated AWS topology"></svg></article>
+      <article class="card mods"><div class="card-title">Terraform modules</div><div class="card-sub" style="margin:6px 0 10px">click one to isolate it</div>${T.modules.map(m => `<button type="button" class="mod" data-k="${m.k}" aria-pressed="false"><b>${esc(m.n)}</b><span>${esc(m.tag)}</span></button>`).join('')}<p class="mexp" id="mexp"></p></article>
+      <article class="card plan" id="plan" aria-label="Simulated terraform plan"></article>
+    </div>` },
+
+  { id: 'sentinel', ch: 3, title: 'Sentinel', build: tSentinel, html: `
+    <div class="scene proj sent">${projHead(S)}
+      <div class="scnrow" role="group" aria-label="Simulated scenarios">${S.scenarios.map(s => `<button type="button" class="scn" data-k="${s.key}" aria-pressed="false"><b>${esc(s.label)}</b><small>${esc(s.sub)} · simulated</small></button>`).join('')}</div>
+      <div class="sflow"><i class="pipe-line"></i>${S.path.map(n => `<div class="node">${esc(n[0])}<small class="st">idle</small><small>${esc(n[1])}</small></div>`).join('')}<i class="pkt spk"></i></div>
+      <article class="card cons"><div class="mono muted">demo-api · simulated telemetry</div><svg class="chart" viewBox="0 0 920 120" preserveAspectRatio="none"><line class="thr" x1="0" x2="920" y1="52" y2="52"/><path class="spark" pathLength="1" d="M0 90 L920 90"/></svg><div class="logs"><div class="lg"></div><div class="lg"></div><div class="lg"></div></div></article>
+      <article class="card isoc"><svg class="isopods iso2" viewBox="0 0 580 330" aria-hidden="true"></svg></article>
+      <article class="card inc" aria-live="polite"><div class="kicker" style="font-size:16px">INCIDENT CONTEXT</div><div class="it">Pick a scenario</div><p class="ib">Trigger one of the three safe, simulated scenarios above.</p><p class="iw">${esc(S.why)}</p></article>
+    </div>` },
+
+  { id: 'experience', ch: 4, title: 'Experience', build: tExperience, html: `
+    <div class="scene exp">${titleOf('Experience')}
+      <article class="card xmain"><div class="mono blue">${esc(X.company)}</div><h3 class="xt">${esc(X.role)}</h3><span class="pill ok xpill"><i class="dot"></i>${esc(X.status)}</span><p class="xd">${esc(X.desc)}</p><div class="progress live"><i></i></div><div class="mono muted">// status: active</div></article>
+      <article class="card xside"><div class="card-title">Areas of practice</div><div class="card-sub">What the internship covers</div><div class="chip-grid">${chipsOf(X.areas)}</div></article>
+    </div>` },
+
+  { id: 'contact', ch: 5, title: 'Let’s talk', build: tContact, html: `
+    <div class="flood"></div>
+    <div class="scene gps-end"><div class="end-copy">
+      <div class="small-end">Let’s make it</div><div class="big-end">reliable.</div>
+      <div class="contact-row"><a class="underlink" href="${esc(C.links.github)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">GitHub ↗</a><a class="underlink" href="${esc(C.links.linkedin)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">LinkedIn ↗</a><a class="underlink" href="${esc(C.links.resume)}" target="_blank" rel="noopener noreferrer" download data-placeholder="true">Resume ↓</a><a class="underlink" href="${esc(C.links.email)}" data-placeholder="true">${esc(C.email)}</a></div>
+      <p class="mono" style="margin-top:36px;font-size:22px">${esc(C.name)} — ${esc(C.role)} · ${esc(C.location)}</p>
+    </div></div>` }
+];
+const N = SL.length;
+function isoKit(k, ox, oy) {
+  const P = (x, y, z = 0) => [ox + (x - y) * .866 * k, oy + (x + y) * .5 * k - z * k];
+  const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const poly = (a, cls) => `<polygon points="${pts(a)}" class="${cls}"/>`;
+  const box = (x, y, w, d, h, z, cls) => poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], cls + ' t') + poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], cls + ' l') + poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], cls + ' r');
+  const txt = (x, y, z, s) => { const p = P(x, y, z); return `<text x="${p[0].toFixed(1)}" y="${(p[1] + 4).toFixed(1)}">${s}</text>`; };
+  return { box, txt };
+}
+const isoGrid = (K, S, cols, rows, gap, size, h, cls, cell, lbl) => {
+  let g = `<g class="sg">${K.box(0, 0, S[0], S[1], 10, -10, 'slab')}</g>`;
+  const order = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) order.push([c, r]);
+  order.sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([c, r], i) => { const x = gap + c * (size + gap), y = gap + r * (size + gap); g += `<g class="${cell}" data-i="${i}" data-s="old">${K.box(x, y, size, size, h, 0, cls)}${K.txt(x + size / 2, y + size / 2, h, lbl(i))}</g>`; });
+  return g;
+};
+
+/* ------------------------------------------------------------------
+   Premium motion kit (About · Education · How I work)
+------------------------------------------------------------------ */
+const GLY = '!<>-_/\\[]{}=+*^?#01', NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k])); if (parent) parent.appendChild(e); return e; };
+const fxLayer = (scene, cls) => { const s = svgEl('svg', { class: cls, viewBox: '0 0 1920 1080', 'aria-hidden': 'true' }); scene.prepend(s); return s; };
+/* decrypt: random glyphs resolve left to right into the real text */
+function scramble(tl, el, at, dur) {
+  const fin = el.textContent, o = { p: 0 };
+  const draw = () => { const k = Math.floor(o.p * fin.length); let s = fin.slice(0, k); for (let i = k; i < fin.length; i++) s += /\s/.test(fin[i]) ? fin[i] : GLY[(Math.random() * GLY.length) | 0]; el.textContent = s; };
+  draw();
+  tl.set(el, { autoAlpha: 0 }, 0).set(el, { autoAlpha: 1 }, at)
+    .fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: 'none', onUpdate: draw }, at)
+    .add(() => { o.p = 1; draw(); }, at + dur + .01);
+}
+/* years spin up to their real value */
+function countNums(tl, el, at, dur, back = 36) {
+  const txt = el.textContent, nums = (txt.match(/\d{4}/g) || []).map(Number), o = { p: 0 };
+  const draw = () => { let i = 0; el.textContent = txt.replace(/\d{4}/g, () => Math.round(nums[i++] - back * (1 - o.p))); };
+  draw();
+  tl.set(el, { autoAlpha: 0 }, 0).set(el, { autoAlpha: 1 }, at)
+    .fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: 'power3.out', onUpdate: draw }, at)
+    .add(() => { o.p = 1; draw(); }, at + dur + .01);
+}
+/* wrap every word in a mask so it can rise into place; re marks the words to underline */
+function splitWords(el, re) {
+  el.innerHTML = el.textContent.split(' ').map(w => `<span class="w${re && re.test(w) ? ' hl' : ''}"><span>${esc(w)}</span></span>`).join(' ');
+  return $$('.w > span', el);
+}
+/* a ring of confetti-like sparks thrown out of a point on the stage */
+function burst(tl, host, x, y, at, n = 12, cls = '') {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'), a = (i / n) * Math.PI * 2 + (i % 2) * .22, d = 58 + (i % 3) * 34;
+    p.className = 'spark ' + cls; host.appendChild(p);
+    gsap.set(p, { x, y, autoAlpha: 0, scale: 1, rotation: 0 });
+    tl.set(p, { autoAlpha: 1 }, at).to(p, { x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, rotation: 200, scale: .2, autoAlpha: 0, duration: .75, ease: 'power3.out' }, at);
+  }
+}
+const midOf = el => { const r = stageRect(el); return [r.x + r.w / 2, r.y + r.h / 2]; };
+
+/* ------------------------------------------------------------------
+   Slide timelines
+------------------------------------------------------------------ */
+function tHero(q, c) {
+  const tl = gsap.timeline(), open = $('.intro-open', q), hero = $('.intro-hero', q);
+  tl.set(open, { autoAlpha: 1 }, 0);
+  const typedRect = typeIn(tl, $('.typed', open), 1.15, 0);
+  tl.to($('.caret', open), { autoAlpha: .15, duration: .22, repeat: 4, yoyo: true }, 0)
+    .from($('.version', open), { y: 14, autoAlpha: 0, duration: .35 }, 1.1);
+  cursorTo(c, tl, 940, 500, .7, .55);
+  setSelection(c, typedRect, tl, 1.3);
+  tl.to(open, { y: -130, autoAlpha: 0, duration: .45, ease: 'expo.in' }, 1.8).set(hero, { autoAlpha: 1 }, 2);
+  const letters = splitLetters($('.letters', hero));
+  tl.from($('.kicker', hero), { y: 20, autoAlpha: 0, duration: .35 }, 2.05)
+    .from(letters, { y: 310, autoAlpha: 0, stagger: .06, duration: .62, ease: 'back.out(1.8)' }, 2.2)
+    .from($('.tagline', hero), { y: 24, autoAlpha: 0, duration: .45 }, 3.2)
+    .from($('.rolling-line', hero), { y: 30, autoAlpha: 0, duration: .45 }, 3.5);
+  const roll = rollWords(tl, hero, [3.9, 4.2, 4.5], .26);
+  cursorTo(c, tl, roll.x + roll.w / 2, roll.y + roll.h / 2, 4.5);
+  setSelection(c, roll, tl, 4.8);
+  tl.from($('.hero-foot', hero), { y: 30, autoAlpha: 0, duration: .5 }, 5.2);
+  const gh = $('.gh', hero);
+  cursorToEl(c, tl, gh, 5.9);
+  click(c, tl, gh, 6.4);
+  return tl;
+}
+
+function tAbout(q, c) {
+  const tl = gsap.timeline(), sc = $('.about', q), panels = $$('.panel', sc), lede = $('.lede', sc);
+  /* decorative layers: a constellation behind the cards, a glare on each card, a reading rule above the lede */
+  const net = fxLayer(sc, 'fx fx-net');
+  const PT = [[60, 120], [300, 70], [620, 150], [980, 60], [1330, 140], [1640, 70], [1860, 200], [70, 420], [1850, 520], [60, 720], [1860, 760], [160, 900], [520, 990], [900, 920], [1260, 1000], [1620, 930], [1840, 1020], [410, 880]];
+  const lines = [];
+  PT.forEach((a, i) => PT.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 500) lines.push(svgEl('path', { d: `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, pathLength: 1 }, net)); }));
+  const dots = PT.map((p, i) => svgEl('circle', { cx: p[0], cy: p[1], r: i % 4 ? 4 : 7, class: i % 4 ? '' : 'p' }, net));
+  panels.forEach(p => p.insertAdjacentHTML('beforeend', '<i class="glare"></i>'));
+  const rule = document.createElement('i'); rule.className = 'lede-rule'; sc.appendChild(rule);
+  const words = splitWords(lede, /^(repeatable|observable|resilient)/);
+  gsap.set(panels, { transformPerspective: 1400 });
+
+  tl.set(sc, { autoAlpha: 1 }, 0);
+  scramble(tl, $('.section-title', sc), .05, .8);
+  tl.from(lines, { strokeDashoffset: 1, duration: 1.6, stagger: { each: .05, from: 'random' }, ease: 'power2.inOut' }, .1)
+    .from(dots, { scale: 0, transformOrigin: '50% 50%', duration: .7, stagger: { each: .05, from: 'random' }, ease: 'elastic.out(1,.5)' }, .2)
+    .from(panels, { rotationY: i => [-62, 0, 62][i], rotationX: i => (i === 1 ? -55 : 0), z: -520, y: 90, autoAlpha: 0, stagger: .2, duration: 1.05, ease: 'expo.out' }, .25)
+    .fromTo($$('.glare', sc), { xPercent: 0 }, { xPercent: 200, duration: 1.1, stagger: .2, ease: 'power2.inOut' }, .75);
+  panels.forEach((p, i) => scramble(tl, $('.card-title', p), .6 + i * .2, .6));
+  tl.from($$('.card-sub', sc), { y: 16, autoAlpha: 0, stagger: .2, duration: .45 }, .85)
+    .from($$('.chip', sc), { scale: 0, rotation: -30, y: 36, autoAlpha: 0, stagger: .07, duration: .6, ease: 'back.out(2.6)' }, 1)
+    .fromTo($$('.chip', sc), { y: 0, boxShadow: '0 0 0 0 rgba(43,75,255,0)' }, { y: -8, boxShadow: '0 12px 26px 0 rgba(43,75,255,.35)', duration: .2, stagger: .06, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 1.95)
+    .fromTo($$('.pill', sc), { clipPath: 'inset(0 100% 0 0 round 20px)', x: 30, autoAlpha: 0 }, { clipPath: 'inset(0 0% 0 0 round 20px)', x: 0, autoAlpha: 1, stagger: .14, duration: .55, ease: 'expo.out', clearProps: 'clipPath' }, 1.25)
+    .from($('.now-big', sc), { y: 30, autoAlpha: 0, filter: 'blur(12px)', clearProps: 'filter', duration: .65 }, 1.5)
+    .to($('.now-pill', sc), { scale: 1.1, duration: .22, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 2.4)
+    .from(rule, { scaleX: 0, duration: 2, ease: 'none' }, 1.9)
+    .from(words, { yPercent: 118, rotation: 6, transformOrigin: '0% 100%', autoAlpha: 0, stagger: .03, duration: .85, ease: 'expo.out' }, 1.9)
+    .fromTo($$('.hl > span', lede), { '--u': '0%' }, { '--u': '100%', stagger: .3, duration: .8, ease: 'power3.inOut' }, 4.3);
+  const pill = $('.now-pill', sc);
+  cursorToEl(c, tl, pill, 3.2); click(c, tl, pill, 3.7);
+  setSelection(c, stageRect(lede), tl, 4.5, .5);
+  return tl;
+}
+
+function tHow(q, c) {
+  const tl = gsap.timeline(), hood = $('.hood', q), rh = $('.rh', q), nodes = $$('.node', hood), pipe = $('.pipe-line', hood);
+  /* ---- scene 1: the delivery loop ---- */
+  const fx = fxLayer(hood, 'fx');
+  nodes.forEach(n => {
+    const w = n.offsetWidth, h = n.offsetHeight, s = svgEl('svg', { class: 'trace', width: w, height: h, viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' });
+    svgEl('rect', { x: 2, y: 2, width: w - 4, height: h - 4, rx: 20, pathLength: 1 }, s);
+    n.appendChild(s); n.insertAdjacentHTML('beforeend', '<i class="nrip"></i>');
+  });
+  const pr = stageRect(pipe), py = pr.y + 2.5, rects = nodes.map(stageRect);
+  const sx = rects[3].x + rects[3].w / 2, ex = rects[0].x + rects[0].w / 2, by = rects[0].y + rects[0].h;
+  const loop = svgEl('path', { class: 'floop', d: `M${sx} ${by + 4}C${sx} ${by + 112} ${ex} ${by + 112} ${ex} ${by + 16}`, pathLength: 1 }, fx);
+  const head = svgEl('path', { class: 'fhead', d: `M${ex - 11} ${by + 30}L${ex} ${by + 14}L${ex + 11} ${by + 30}`, pathLength: 1 }, fx);
+  const runners = [0, 1, 2].map(k => svgEl('circle', { class: 'runner', r: 9 - k * 2, cx: sx, cy: by + 4 }, fx));
+  const beam = document.createElement('i'); beam.className = 'beam'; hood.appendChild(beam);
+  const len = loop.getTotalLength(), o = { p: 0 };
+  const run = () => runners.forEach((r, k) => { const pt = loop.getPointAtLength(len * Math.max(0, o.p - k * .035)); r.setAttribute('cx', pt.x); r.setAttribute('cy', pt.y); });
+  gsap.set(nodes, { transformPerspective: 1100 });
+  const act = [.45, .84, 1.46, 2.0];  /* when the line head reaches each node */
+
+  tl.set(hood, { autoAlpha: 1 }, 0);
+  scramble(tl, $('.section-title', hood), .05, .8);
+  tl.from(pipe, { scaleX: 0, duration: 1.7, ease: 'none' }, .3)
+    .set(beam, { autoAlpha: 0 }, 0).set(beam, { autoAlpha: 1 }, .3)
+    .fromTo(beam, { x: 195 }, { x: 1465, duration: 1.7, ease: 'none' }, .3)
+    .to(beam, { autoAlpha: 0, duration: .3 }, 2);
+  nodes.forEach((n, i) => {
+    const t = act[i];
+    tl.from(n, { y: 90, z: -500, rotationX: -70, autoAlpha: 0, duration: .9, ease: 'expo.out' }, t - .4)
+      .from($('rect', n), { strokeDashoffset: 1, duration: .7, ease: 'power2.inOut' }, t - .05)
+      .from($$('small', n), { y: 10, autoAlpha: 0, duration: .4 }, t + .25)
+      .to(n, { borderColor: BLUE, duration: .2 }, t + .5)
+      .fromTo($('.nrip', n), { scale: 1, autoAlpha: .8 }, { scale: 1.22, autoAlpha: 0, duration: .8, ease: 'power2.out', immediateRender: false }, t + .5);
+  });
+  typeIn(tl, $('.cap', hood), 1, 1.9);
+  packets(tl, hood, py, rects[0].x + rects[0].w, rects[3].x, PINK, 2.1, 4, .8);
+  tl.from(loop, { strokeDashoffset: 1, duration: 1.1, ease: 'power2.inOut' }, 2.4)
+    .from(head, { strokeDashoffset: 1, duration: .3 }, 3.3)
+    .set(runners, { autoAlpha: 1 }, 3.1)
+    .fromTo(o, { p: 0 }, { p: 1, duration: 1.1, ease: 'power1.inOut', onUpdate: run }, 3.1)
+    .to(runners, { autoAlpha: 0, duration: .2 }, 4.2);
+
+  /* ---- transition: the whole diagram irises shut, the next scene irises open ---- */
+  const tX = 4.4, T0 = tX + .2;
+  tl.fromTo(hood, { clipPath: 'circle(150% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)', duration: .75, ease: 'expo.inOut' }, tX)
+    .set(rh, { autoAlpha: 1 }, T0)
+    .fromTo(rh, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(150% at 50% 50%)', duration: .95, ease: 'expo.out' }, T0);
+  const iris = document.createElement('i'); iris.className = 'iris'; rh.appendChild(iris);
+  tl.fromTo(iris, { scale: 0, autoAlpha: 1 }, { scale: 16, autoAlpha: 0, duration: 1.1, ease: 'power2.out' }, T0);
+
+  /* ---- scene 2: define, ship, watch: three wipes and a loop that closes ---- */
+  const ring = fxLayer(rh, 'fx'), CX = 1480, CY = 540, R = 215, org = `${CX} ${CY}`;
+  const g = svgEl('g', {}, ring), spin = svgEl('g', {}, g);
+  const pol = (a, r) => [CX + Math.cos(a * Math.PI / 180) * r, CY + Math.sin(a * Math.PI / 180) * r];
+  const arcs = [0, 1, 2].map(k => { const a0 = -90 + k * 120 + 9, p0 = pol(a0, R), p1 = pol(a0 + 102, R); return svgEl('path', { class: 'arc a' + k, d: `M${p0[0]} ${p0[1]}A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}`, pathLength: 1 }, spin); });
+  [0, 1, 2].forEach(k => { const p = pol(-90 + k * 120 + 111, R); svgEl('circle', { class: 'rd a' + k, cx: p[0], cy: p[1], r: 13 }, spin); });
+  const ticks = []; for (let i = 0; i < 72; i++) { const p0 = pol(i * 5, R + 34), p1 = pol(i * 5, R + (i % 6 ? 44 : 56)); ticks.push(svgEl('path', { class: 'tick', d: `M${p0[0]} ${p0[1]}L${p1[0]} ${p1[1]}` }, g)); }
+  const inner = svgEl('circle', { class: 'dash', cx: CX, cy: CY, r: R - 52 }, g), core = svgEl('circle', { class: 'core', cx: CX, cy: CY, r: 12 }, g);
+  const rlines = $$('.rhythm-line', rh), B = i => T0 + .55 + i * .6, last = B(rlines.length - 1);
+  tl.from(g, { scale: .55, rotation: -80, autoAlpha: 0, svgOrigin: org, duration: 1.1, ease: 'expo.out' }, T0 + .1)
+    .from(ticks, { autoAlpha: 0, stagger: .012, duration: .25 }, T0 + .3)
+    .from(core, { scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(3)' }, T0 + .4);
+  rlines.forEach((line, i) => {
+    const b = B(i), letters = splitLetters($('span', line)), small = $('small', line);
+    line.insertAdjacentHTML('beforeend', `<i class="wbar" style="background:${['var(--blue)', 'var(--pink)', 'var(--ink)'][i % 3]}"></i>`);
+    const bar = $('.wbar', line);
+    tl.fromTo(bar, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .4, ease: 'expo.inOut' }, b)
+      .set(bar, { transformOrigin: '100% 50%' }, b + .4)
+      .to(bar, { scaleX: 0, duration: .45, ease: 'expo.inOut' }, b + .4)
+      .from(letters, { yPercent: 120, rotationX: -80, transformPerspective: 700, transformOrigin: '50% 100%', autoAlpha: 0, stagger: .03, duration: .6, ease: 'back.out(1.5)' }, b + .3)
+      .from(small, { text: '', duration: .5, ease: 'none' }, b + .75)
+      .from(arcs[i], { strokeDashoffset: 1, duration: .9, ease: 'power2.inOut' }, b + .1);
+  });
+  tl.to(core, { scale: 2.4, transformOrigin: '50% 50%', duration: .35, yoyo: true, repeat: 1, ease: 'power2.out' }, last + .5)
+    .to(spin, { rotation: 360, svgOrigin: org, duration: 1.3, ease: 'power3.inOut' }, last + .5)
+    .to(inner, { rotation: -360, svgOrigin: org, duration: 1.3, ease: 'power3.inOut' }, last + .5);
+  return tl;
+}
+
+function tAtlas(q, c) {
+  const tl = gsap.timeline(), sc = $('.atlas', q);
+  const steps = $$('.step', sc), dk = $('.dk', sc), dt = $('.dt', sc), dp = $('.dp', sc);
+  const kb = (ox, S, c, r, g, sz, l, cell) => isoGrid(isoKit(1, ox, 50), S, c, r, g, sz, 40, 'cube', cell, l);
+  $('.ibig', sc).innerHTML = kb(298, [170, 95], 2, 1, 20, 55, i => ['git', 'img'][i], 'bcube') + kb(826, [262, 182], 3, 2, 22, 58, () => 'v1', 'ipod') + kb(1400, [110, 110], 1, 1, 25, 60, () => 'prom', 'ocube');
+  const bcubes = $$('.bcube', sc), ocube = $('.ocube', sc);
+  const rbox = $('.rbox', sc), bar = $('.roll .progress i', sc), pct = $('.rpct', sc), pods = $$('.ipod', sc), rcap = $('.rcap', sc);
+  let podTl = null;
+  function setStep(i) {
+    steps.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); b.setAttribute('aria-pressed', j === i); });
+    const sr = stageRect(steps[i]), cx = sr.x + sr.w / 2, first = !rbox._on; rbox._on = true;
+    if (first) gsap.set(rbox, { x: cx, y: 384 });
+    else { gsap.to(rbox, { x: cx, rotation: i * 90, duration: .6, ease: 'power3.inOut' }); gsap.fromTo(rbox, { y: 384 }, { keyframes: { y: [384, 330, 384], easeEach: 'power2.inOut' }, duration: .6 }); }
+    const act = (el, on) => { if (on && !first && !el.classList.contains('hot')) gsap.fromTo(el, { y: -30 }, { y: 0, duration: .6, ease: 'bounce.out' }); el.classList.toggle('hot', on); };
+    act(bcubes[0], i <= 1); act(bcubes[1], i === 2 || i === 3); act(ocube, i === 6);
+    const s = A.steps[i];
+    dk.textContent = `STAGE ${i + 1} / ${A.steps.length}`; dt.textContent = s.long; dp.textContent = s.text;
+    gsap.fromTo([dt, dp], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .35, stagger: .06, overwrite: 'auto' });
+    gsap.to(bar, { scaleX: (i + 1) / A.steps.length, duration: .5, ease: 'power2.out' });
+    pct.textContent = Math.round((i + 1) / A.steps.length * 100) + '%';
+    if (podTl) podTl.kill();
+    const set = (p, st, txt) => { p.dataset.s = st; $('text', p).textContent = txt; };
+    if (i < 5) pods.forEach(p => set(p, 'old', 'v1'));
+    else if (i === 5) { podTl = gsap.timeline(); pods.forEach((p, k) => { set(p, 'old', 'v1'); podTl.add(() => set(p, 'start', '…'), k * .22).add(() => { set(p, 'new', 'v2'); gsap.fromTo(p, { y: -40, scaleY: 1.25 }, { y: 0, scaleY: 1, duration: .7, ease: 'elastic.out(1,.45)' }); }, k * .22 + .3); }); }
+    else { pods.forEach(p => set(p, 'new', 'v2')); gsap.fromTo(pods, { y: -30 }, { y: 0, stagger: { each: .08, from: 'center' }, duration: .6, ease: 'bounce.out' }); }
+    rcap.textContent = i === 6 ? '// Prometheus check: healthy (simulated)' : '// simulated pods, not live cluster data';
+  }
+  steps.forEach((b, i) => b.onclick = () => setStep(i));
+  $('.steps', sc).addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = Math.max(0, Math.min(steps.length - 1, +document.activeElement.dataset.i + (e.key === 'ArrowRight' ? 1 : -1)));
+    steps[i].focus(); setStep(i); e.preventDefault();
+  });
+  setStep(0);
+  tl.set(sc, { autoAlpha: 1 }, 0)
+    .from($('.section-title', sc), { y: 20, autoAlpha: 0, duration: .35 }, .05)
+    .from([$('.plabel', sc), $('.pdesc', sc)], { y: 20, autoAlpha: 0, stagger: .1, duration: .4 }, .15)
+    .from($$('.techs .chip', sc), { scale: .4, autoAlpha: 0, stagger: .06, duration: .3, ease: 'back.out(3)' }, .3)
+    .from(steps, { y: -70, autoAlpha: 0, stagger: .1, duration: .7, ease: 'bounce.out' }, .5)
+    .from(rbox, { autoAlpha: 0, scale: 0, duration: .4, ease: 'back.out(3)' }, 1.3)
+    .from($$('.isopods .sg polygon', sc), { y: -30, autoAlpha: 0, stagger: .05, duration: .6, ease: 'expo.out' }, 1.5)
+    .from(pods, { y: -130, autoAlpha: 0, stagger: { each: .12, grid: [2, 3], from: 'start' }, duration: .8, ease: 'bounce.out' }, 1.8)
+    .from([...bcubes, ocube], { y: -130, autoAlpha: 0, stagger: .15, duration: .8, ease: 'bounce.out' }, 1.8)
+    .from($('.slink', sc), { scaleX: 0, duration: 1.2, ease: 'none' }, .8)
+    .from([$('.detail', sc), $('.roll', sc)], { y: 50, autoAlpha: 0, stagger: .15, duration: .55, ease: 'back.out(1.5)' }, 1.3)
+    .add(() => setStep(0), .01);
+  packets(tl, sc, 384, 216, 1704, BLUE, 1.0, 5, 1.1);
+  steps.forEach((b, i) => {
+    const t = 2.4 + i * .9;
+    cursorToEl(c, tl, b, t - .5); click(c, tl, b, t); tl.add(() => setStep(i), t + .1);
+  });
+  setSelection(c, stageRect($('.roll', sc)), tl, 2.4 + 7 * .9 + .2);
+  tl.reset = () => setStep(0);
+  return tl;
+}
+
+function tTerraform(q, c) {
+  const tl = gsap.timeline(), sc = $('.tf', q), svg = $('#topo', sc);
+  const btns = $$('.seg button', sc), mods = $$('.mod', sc), mexp = $('#mexp', sc), plan = $('#plan', sc);
+  let mod = null, curEnv = 'dev';
+  function draw(e) {
+    const k = 1.15, ox = 540, oy = 70;
+    const P = (x, y, z = 0) => [ox + (x - y) * .866 * k, oy + (x + y) * .5 * k - z * k];
+    const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    const poly = (a, cls) => `<polygon points="${pts(a)}" class="${cls}"/>`;
+    const plane = (x, y, w, d, z, cls) => poly([P(x, y, z), P(x + w, y, z), P(x + w, y + d, z), P(x, y + d, z)], cls);
+    const box = (x, y, w, d, h, z, cls) => poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], cls + ' top') + poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], cls + ' lft') + poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], cls + ' rgt');
+    const txt = (x, y, z, s) => { const p = P(x, y, z); return `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle">${s}</text>`; };
+    const az = e.az, cw = (400 - 40) / az, sw = cw - 16, g = { vpc: '', subnets: '', security: '', compute: '', storage: '' };
+    g.vpc = box(0, 0, 400, 280, 10, -10, 'slab') + txt(200, 300, -14, 'VPC');
+    for (let a = 0; a < az; a++) {
+      const x = 20 + a * cw, L = 'abc'[a];
+      g.subnets += plane(x, 24, sw, 100, 1, 'sub pub') + txt(x + sw / 2, 74, 2, 'public-' + L) + plane(x, 150, sw, 100, 1, 'sub') + txt(x + sw / 2, 200, 2, 'private-' + L);
+    }
+    g.security = plane(8, 138, 384, 124, 2, 'sg') + txt(200, 268, 3, 'security boundary');
+    for (let a = 0; a < e.ec2; a++) { const x = 20 + a * cw + (sw - 46) / 2; g.compute += box(x, 178, 46, 46, 36, 2, 'ec2') + txt(x + 23, 201, 52, 'EC2'); }
+    g.storage = box(436, 100, 60, 60, 44, 0, 's3') + txt(466, 130, 62, 'S3');
+    svg.innerHTML = ['vpc', 'subnets', 'security', 'compute', 'storage'].map(m => `<g data-m="${m}">${g[m]}</g>`).join('');
+  }
+  function planText(e, k) {
+    const n = { vpc: 3, subnets: 2 * e.az, security: e.az + 1, compute: e.ec2, storage: e.s3res };
+    const total = Object.values(n).reduce((a, b) => a + b, 0);
+    const L = [['hd', '# demo output · not live cloud status'], ['hd', `$ terraform plan -var-file=${k}.tfvars`],
+      ['', `  + module.vpc        (${n.vpc})`], ['', `  + module.subnets    (${n.subnets})`], ['', `  + module.security   (${n.security})`],
+      ['', `  + module.compute    (${n.compute})  ${e.type}`], ['', `  + module.storage    (${n.storage})`], ['sm', `Plan: ${total} to add, 0 to change, 0 to destroy.`]];
+    plan.innerHTML = L.map(l => `<span class="${l[0]}">${esc(l[1])}</span>`).join('');
+  }
+  function setEnv(k, anim = true) {
+    curEnv = k; const e = T.envs[k];
+    btns.forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); });
+    draw(e); planText(e, k);
+    if (mod) setMod(mod, true);
+    if (anim) {
+      $$('#topo g', sc).forEach((g, gi) => gsap.from($$('polygon,text', g), { y: -30, autoAlpha: 0, duration: .6, stagger: .04, ease: 'expo.out', delay: gi * .35 }));
+      gsap.from($$('#plan span', sc), { autoAlpha: 0, x: -14, stagger: .08, duration: .3, delay: .3 });
+    }
+  }
+  function setMod(k, keep) {
+    mod = k;
+    mods.forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); });
+    $$('#topo g', sc).forEach(g => gsap.to(g, { opacity: !k || g.dataset.m === k ? 1 : .18, duration: keep ? 0 : .35 }));
+    const m = T.modules.find(x => x.k === k);
+    mexp.textContent = m ? m.text : '';
+  }
+  btns.forEach(b => b.onclick = () => setEnv(b.dataset.k));
+  mods.forEach(b => b.onclick = () => setMod(mod === b.dataset.k ? null : b.dataset.k));
+  setEnv('dev', false); setMod(null, true);
+  tl.set(sc, { autoAlpha: 1 }, 0)
+    .from($('.section-title', sc), { y: 20, autoAlpha: 0, duration: .35 }, .05)
+    .from([$('.plabel', sc), $('.pdesc', sc)], { y: 20, autoAlpha: 0, stagger: .1, duration: .4 }, .15)
+    .from($$('.techs .chip', sc), { scale: .4, autoAlpha: 0, stagger: .06, duration: .3, ease: 'back.out(3)' }, .3)
+    .from(btns, { y: 30, autoAlpha: 0, stagger: .1, duration: .4 }, .5)
+    .from([$('.topo', sc), $('.mods', sc), $('.plan', sc)], { y: 50, autoAlpha: 0, stagger: .15, duration: .55, ease: 'back.out(1.5)' }, .7)
+    .add(() => setEnv('dev'), 1.3);
+  [['stg', 4.2], ['prod', 6.8]].forEach(([k, t]) => {
+    const b = btns.find(x => x.dataset.k === k);
+    cursorToEl(c, tl, b, t - .5); click(c, tl, b, t); tl.add(() => setEnv(k), t + .1);
+  });
+  const sec = mods.find(x => x.dataset.k === 'security');
+  cursorToEl(c, tl, sec, 9.4); click(c, tl, sec, 9.9); tl.add(() => setMod('security'), 10);
+  setSelection(c, stageRect($('.plan', sc)), tl, 10.8);
+  tl.add(() => setMod(null), 12.4);
+  tl.reset = () => { setEnv('dev', false); setMod(null, true); };
+  return tl;
+}
+
+function tSentinel(q, c) {
+  const tl = gsap.timeline(), sc = $('.sent', q);
+  const btns = $$('.scn', sc), nodes = $$('.sflow .node', sc), pk = $('.spk', sc), path = $('.spark', sc), thr = $('.thr', sc);
+  const kc = (ox, l) => isoGrid(isoKit(1.1, ox, 110), [170, 95], 2, 1, 20, 55, 44, 'cube', 'icube', () => l);
+  $('.iso2', sc).innerHTML = kc(110, 'api') + kc(390, 'wrk');
+  const cubes = $$('.icube', sc), logs = $$('.lg', sc), it = $('.it', sc), ib = $('.ib', sc);
+  let run = null;
+  function runScn(k) {
+    const s = S.scenarios.find(x => x.key === k);
+    if (run) run.kill();
+    $$('.lbox', sc).forEach(e => e.remove());
+    gsap.killTweensOf([logs, it, ib, pk]);
+    btns.forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); });
+    nodes.forEach(n => { n.classList.remove('hot'); $('.st', n).textContent = 'idle'; });
+    path.setAttribute('d', s.path); thr.setAttribute('y1', s.thr); thr.setAttribute('y2', s.thr);
+    logs.forEach((l, i) => { l.textContent = s.logs[i]; });
+    gsap.set(logs, { autoAlpha: 0 }); gsap.set(pk, { autoAlpha: 0 });
+    it.textContent = 'Analyzing…'; ib.textContent = 'Following the signal through the alert path.';
+    gsap.set([it, ib], { autoAlpha: 1, y: 0 });
+    const cx = nodes.map(n => n.offsetLeft + n.offsetWidth / 2), T4 = [.9, 1.5, 2.1, 2.7];
+    const t = gsap.timeline(); run = t;
+    gsap.killTweensOf(cubes); gsap.set(cubes, { x: 0, y: 0, scale: 1, autoAlpha: 1, transformOrigin: '50% 50%' }); cubes.forEach(x => x.classList.remove('hot'));
+    const hot = (a, at) => t.add(() => a.forEach(x => x.classList.add('hot')), at), shake = { keyframes: { x: [-6, 6, -5, 5, 0] }, duration: .4 };
+    if (k === 'latency') { hot([cubes[0], cubes[1]], 1.4); t.to([cubes[0], cubes[1]], { y: -16, duration: .3, yoyo: true, repeat: 7, stagger: .2, ease: 'sine.inOut' }, .8); }
+    else if (k === 'pod') { hot([cubes[0]], 1.4); [.9, 2.5].forEach(a => t.to(cubes[0], shake, a).to(cubes[0], { y: 22, autoAlpha: .2, duration: .3, ease: 'power2.in' }, a + .5).to(cubes[0], { y: 0, autoAlpha: 1, duration: .7, ease: 'elastic.out(1,.4)' }, a + .9)); }
+    else { hot([cubes[2], cubes[3]], 1.5); t.to([cubes[2], cubes[3]], { scale: 1.14, duration: .3, yoyo: true, repeat: 7, stagger: .12, ease: 'sine.inOut' }, 1.0); }
+    t.fromTo(path, { strokeDashoffset: 1, stroke: BLUE }, { strokeDashoffset: 0, duration: 1.4, ease: 'none' }, 0).to(path, { stroke: PINK, duration: .3 }, 1);
+    nodes.forEach((n, i) => {
+      if (i) t.set(pk, { x: cx[i - 1], autoAlpha: 1 }, T4[i] - .45).to(pk, { x: cx[i], rotation: '+=180', duration: .45, ease: 'none' }, T4[i] - .45).set(pk, { autoAlpha: 0 }, T4[i]);
+      t.add(() => { n.classList.add('hot'); $('.st', n).textContent = s.states[i]; gsap.fromTo(n, { y: -16 }, { y: 0, duration: .55, ease: 'bounce.out' }); }, T4[i]);
+    });
+    logs.forEach((l, i) => {
+      const lb = document.createElement('i'); lb.className = 'pkt lbox'; lb.style.background = BLUE; $('.sflow', sc).appendChild(lb);
+      t.set(lb, { x: cx[3] - 9, y: 120, autoAlpha: 1, rotation: 0 }, .7 + i * .4).to(lb, { x: 40, y: 370 + i * 26, rotation: 180, duration: .6, ease: 'power2.in' }, .7 + i * .4).set(lb, { autoAlpha: 0 }, 1.3 + i * .4);
+    });
+    t.fromTo($('.inc', sc), { y: -14 }, { y: 0, duration: .6, ease: 'bounce.out' }, 2.8);
+    logs.forEach((l, i) => t.add(() => gsap.fromTo(l, { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: .3 }), 1.3 + i * .4));
+    t.add(() => { it.textContent = s.title; ib.textContent = s.text; gsap.fromTo([it, ib], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .4, stagger: .1 }); }, 2.8);
+  }
+  btns.forEach(b => b.onclick = () => runScn(b.dataset.k));
+  gsap.set(pk, { autoAlpha: 0 });
+  tl.set(sc, { autoAlpha: 1 }, 0)
+    .from($('.section-title', sc), { y: 20, autoAlpha: 0, duration: .35 }, .05)
+    .from([$('.plabel', sc), $('.pdesc', sc)], { y: 20, autoAlpha: 0, stagger: .1, duration: .4 }, .15)
+    .from($$('.techs .chip', sc), { scale: .4, autoAlpha: 0, stagger: .06, duration: .3, ease: 'back.out(3)' }, .3)
+    .from(btns, { y: 40, autoAlpha: 0, stagger: .12, duration: .5, ease: 'back.out(1.6)' }, .5)
+    .from($('.sflow .pipe-line', sc), { scaleX: 0, duration: 1.2, ease: 'none' }, .8)
+    .from(nodes, { y: -80, autoAlpha: 0, stagger: .25, duration: .7, ease: 'bounce.out' }, .7)
+    .from([$('.cons', sc), $('.isoc', sc), $('.inc', sc)], { y: 50, autoAlpha: 0, stagger: .15, duration: .55, ease: 'back.out(1.5)' }, 1.2)
+    .from($$('.iso2 .sg polygon', sc), { y: -30, autoAlpha: 0, stagger: .05, duration: .6, ease: 'expo.out' }, 1.5)
+    .from(cubes, { y: -130, autoAlpha: 0, stagger: .15, duration: .8, ease: 'bounce.out' }, 1.8);
+  btns.forEach((b, i) => {
+    const t = 2.4 + i * 3.8;
+    cursorToEl(c, tl, b, t - .5); click(c, tl, b, t); tl.add(() => runScn(b.dataset.k), t + .1);
+  });
+  setSelection(c, stageRect($('.inc', sc)), tl, 2.4 + 3 * 3.8);
+  tl.reset = () => { if (run) run.kill(); gsap.set(cubes, { x: 0, y: 0, scale: 1, autoAlpha: 1 }); cubes.forEach(x => x.classList.remove('hot')); $$('.lbox', sc).forEach(e => e.remove()); gsap.set($('.inc', sc), { y: 0 }); btns.forEach(b => b.classList.remove('on')); nodes.forEach(n => { n.classList.remove('hot'); $('.st', n).textContent = 'idle'; }); it.textContent = 'Pick a scenario'; ib.textContent = 'Trigger one of the three safe, simulated scenarios above.'; gsap.set([it, ib], { autoAlpha: 1, y: 0 }); gsap.set(logs, { autoAlpha: 0 }); path.setAttribute('d', 'M0 90 L920 90'); gsap.set(path, { strokeDashoffset: 0, stroke: BLUE }); };
+  return tl;
+}
+
+function tExperience(q, c) {
+  const tl = gsap.timeline(), sc = $('.exp', q);
+  tl.set(sc, { autoAlpha: 1 }, 0)
+    .from($('.section-title', sc), { y: 20, autoAlpha: 0, duration: .35 }, .05)
+    .from($$('.card', sc), { y: 70, autoAlpha: 0, stagger: .2, duration: .65, ease: 'back.out(1.5)' }, .2)
+    .from($('.xt', sc), { y: 24, autoAlpha: 0, duration: .45 }, .7)
+    .from($('.xpill', sc), { scale: 0, duration: .35, ease: 'back.out(3)' }, 1)
+    .from($('.xd', sc), { y: 20, autoAlpha: 0, duration: .5 }, 1.2)
+    .from($$('.chip', sc), { scale: .4, autoAlpha: 0, stagger: .1, duration: .3, ease: 'back.out(3)' }, 1.3);
+  const pill = $('.xpill', sc);
+  cursorToEl(c, tl, pill, 2.3); click(c, tl, pill, 2.8);
+  setSelection(c, stageRect($('.xt', sc)), tl, 3.1);
+  return tl;
+}
+
+function tEdu(q, c) {
+  const tl = gsap.timeline(), sc = $('.edu', q), etl = $('.etl', sc), certs = $$('.cert', sc), stps = $$('.stp', sc);
+  const tread = $('.tread', sc), mass = $('.mass', sc), cube = $('.hcube', sc), eprog = $('.eprog', sc), cr = stageRect($('.climb', sc));
+  $$('.cbadge svg', sc).forEach(s => svgEl('circle', { class: 'orbit', cx: 50, cy: 50, r: 38 }, s));
+  gsap.set(certs, { transformPerspective: 1600, zIndex: i => 3 - i });
+  gsap.set(cube, { x: 0, y: 383 });
+
+  /* visitors can tilt the cards: the tilt lives on an inner layer so it never fights the timeline */
+  certs.forEach(card => {
+    const t = $('.tilt', card);
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const r = card.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+      t.style.setProperty('--ry', ((nx - .5) * 10).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - ny) * 8).toFixed(2) + 'deg');
+      t.style.setProperty('--mx', (nx * 100).toFixed(1) + '%'); t.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+  });
+
+  tl.set(sc, { autoAlpha: 1 }, 0);
+  scramble(tl, $('.section-title', sc), .05, .9);
+  tl.fromTo(etl, { y: 90, rotationX: 24, transformPerspective: 1400, transformOrigin: '50% 100%', autoAlpha: 0 }, { y: 0, rotationX: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out' }, .2);
+  scramble(tl, $('.card-title', etl), .6, .6);
+  tl.from($('.card-sub', etl), { y: 14, autoAlpha: 0, duration: .45 }, .85);
+
+  /* ---- the climb: a cube rolls along the stair as the line draws under it ---- */
+  const p0 = .95;
+  tl.from(cube, { scale: 0, duration: .3, ease: 'back.out(3)' }, p0 - .15)
+    .from(tread, { strokeDashoffset: 1, duration: 2.5, ease: 'none' }, p0)
+    .to(cube, { x: 380, rotation: 360, duration: 1.02, ease: 'none' }, p0)
+    .to(cube, { y: 213, rotation: 450, duration: .46, ease: 'power2.inOut' }, p0 + 1.02)
+    .to(cube, { x: 750, rotation: 800, duration: 1.02, ease: 'none' }, p0 + 1.48)
+    .fromTo(mass, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .7, ease: 'expo.out', clearProps: 'clipPath' }, p0 + 1.05)
+    .from(eprog, { y: 20, autoAlpha: 0, duration: .5 }, p0 + 1.7);
+  stps.forEach((s, i) => {
+    const t = i ? p0 + 1.3 : p0 + .15, [gx, gy] = midOf($('.graphic', s));
+    tl.fromTo(s, { clipPath: 'inset(100% 0 0 0 round 20px)' }, { clipPath: 'inset(0% 0 0 0 round 20px)', duration: .7, ease: 'expo.out', clearProps: 'clipPath' }, t);
+    countNums(tl, $('.mono', s), t + .2, .9);
+    tl.from($('h3', s), { y: 22, autoAlpha: 0, duration: .5, ease: 'expo.out' }, t + .25)
+      .from($('p', s), { y: 14, autoAlpha: 0, duration: .45 }, t + .4)
+      .from($('.graphic', s), { scale: 2.4, rotation: -14, autoAlpha: 0, duration: .4, ease: 'power4.in' }, t + .35);
+    burst(tl, sc, gx, gy, t + .75, 12, i ? '' : 'b');
+  });
+  burst(tl, sc, cr.x + 750, cr.y + 213, p0 + 2.5, 16);
+  tl.fromTo($('.graphic', stps[1]), { boxShadow: '0 0 0 0 rgba(43,75,255,0)' }, { boxShadow: '0 0 0 10px rgba(43,75,255,.25)', duration: .4, yoyo: true, repeat: 1, immediateRender: false }, p0 + 2.5);
+
+  /* ---- certifications: stacked like a deck, dealt out, then scanned by a laser that reveals each card ---- */
+  certs.forEach((card, i) => {
+    const ct = $('.ctext', card), laser = $('.laser', card), H = 180, SW = .75, top = ct.offsetTop, h = ct.offsetHeight;
+    const ap = .55 + i * .1, dl = 1.6 + i * .28, sy = (1 - i) * 210 + i * 16, s = 1 - i * .04, rv = dl + .5;
+    const [bx, by] = midOf($('.cbadge', card));
+    tl.fromTo(card, { y: sy - 120, z: -i * 40 - 220, scale: s * .8, rotationZ: -i * 6, rotationX: 22, autoAlpha: 0 }, { y: sy, z: -i * 40, scale: s, rotationZ: -i * 2, rotationX: 10, autoAlpha: 1, duration: .7, ease: 'expo.out' }, ap)
+      .to(card, { y: 0, z: 0, scale: 1, rotationZ: 0, rotationX: 0, duration: .95, ease: 'expo.out' }, dl)
+      .from($('.ring', card), { strokeDashoffset: 1, duration: 1, ease: 'power2.out' }, dl + .2)
+      .from($('.cbadge span', card), { scale: 0, duration: .45, ease: 'back.out(3)' }, dl + .5)
+      .fromTo(ct, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(-10px -10px -10px -10px)', duration: h / H * SW, ease: 'none', clearProps: 'clipPath' }, rv + top / H * SW)
+      .set(laser, { autoAlpha: 1 }, rv).to(laser, { y: H - 3, duration: SW, ease: 'none' }, rv).set(laser, { autoAlpha: 0 }, rv + SW)
+      .fromTo($('.shn', card), { xPercent: -120 }, { xPercent: 420, duration: .9, ease: 'power2.inOut' }, rv + SW);
+    burst(tl, sc, bx, by, dl + 1.1, 12, i % 2 ? '' : 'b');
+  });
+
+  /* demo pointer tours the certifications */
+  certs.forEach((card, i) => {
+    const t = 4.7 + i * 1.1;
+    cursorToEl(c, tl, card, t - .5); click(c, tl, card, t);
+    tl.add(() => certs.forEach((x, j) => x.classList.toggle('on', j === i)), t + .1);
+  });
+  setSelection(c, stageRect(etl), tl, 4.7 + certs.length * 1.1, .5);
+  tl.add(() => certs.forEach(x => x.classList.remove('on')), 4.7 + certs.length * 1.1 + .9);
+  tl.reset = () => certs.forEach(x => x.classList.remove('on'));
+  return tl;
+}
+
+function tContact(q, c) {
+  const tl = gsap.timeline(), flood = $('.flood', q), end = $('.gps-end', q);
+  const endRect = stageRect($('.big-end', end));
+  wipe(tl, flood, end);
+  tl.from($('.small-end', end), { y: 120, duration: .4, ease: 'expo.out' }, .35)
+    .from($('.big-end', end), { y: 300, duration: .55, ease: 'expo.out' }, .65)
+    .from($$('.underlink', end), { scaleX: 0, transformOrigin: 'left', stagger: .12, duration: .35 }, 1.15)
+    .from($('.small-end', end).parentNode.lastElementChild, { y: 20, autoAlpha: 0, duration: .4 }, 1.6);
+  cursorTo(c, tl, 690, 490, 1.8);
+  setSelection(c, endRect, tl, 1.95);
+  return tl;
+}
+
+/* ------------------------------------------------------------------
+   Boot
+------------------------------------------------------------------ */
+function fontsReady() {
+  const loaded = Promise.all([document.fonts.load('600 100px "Geist"'), document.fonts.load('400 20px "Geist Mono"'), document.fonts.load('500 20px "Geist Mono"')]).then(() => document.fonts.ready);
+  return Promise.race([loaded, new Promise(r => setTimeout(r, 2500))]);
+}
+
+fontsReady().then(() => {
+  /* 1. markup */
+  const site = $('#site');
+  SL.forEach((s, n) => {
+    const sec = document.createElement('section');
+    sec.className = 'slide'; sec.id = s.id; sec.setAttribute('aria-label', `${CHAPTERS[s.ch]}: ${s.title}`);
+    sec.innerHTML = `<div class="stage-wrap"><div class="stage"><div class="chapter"><div class="frame">${pad2(s.ch + 1)} ${esc(CHAPTERS[s.ch])} · ${esc(s.title)}</div><div class="timecode">${pad2(n + 1)} / ${pad2(N)}</div>${s.html}</div><div class="selection"><div class="dimension">0 × 0</div><i class="handle-bottom"></i></div><div class="cursor"><div class="arrow"></div><div class="cursor-tag">AR</div></div></div></div>`;
+    site.appendChild(sec); s.el = sec;
+  });
+  addEventListener('resize', fit); fit();
+  gsap.from(site, { autoAlpha: 0, duration: .6 });
+
+  /* 2. timelines, parked on their first frame */
+  SL.forEach(s => {
+    const q = $('.chapter', s.el), c = ctxOf(q);
+    gsap.set($$('.scene.center', q), { xPercent: -50, yPercent: -50 });
+    gsap.set(q, { autoAlpha: 1 });
+    gsap.set($$('.scene', q), { autoAlpha: 0 });
+    gsap.set([c.sel, c.cur], { autoAlpha: 0 });
+    gsap.set($$('.flood', q), { scaleX: 0, transformOrigin: 'left' });
+    s.tl = s.build(q, c); s.cur = c.cur;
+    s.tl.pause(0);
+    if (RM) { s.tl.progress(1, false); gsap.set(c.cur, { autoAlpha: 0 }); }
+  });
+
+  /* 3. chrome: top bar, footer, nav, progress */
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  $('#top').innerHTML = `<b class="logo">AR</b><a href="${esc(C.links.github)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">GitHub</a><a href="${esc(C.links.linkedin)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">LinkedIn</a><a href="${esc(C.links.resume)}" target="_blank" rel="noopener noreferrer" download data-placeholder="true">Resume</a><button type="button" id="kbtn" aria-label="Open command palette"><kbd>${mac ? '⌘' : 'Ctrl'} K</kbd></button><button type="button" id="thm" aria-label="Change theme">◐</button>`;
+  $('#foot').innerHTML = `© 2026 ${esc(C.name)}<br><a href="${esc(C.links.github)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">GitHub</a><a href="${esc(C.links.linkedin)}" target="_blank" rel="noopener noreferrer" data-placeholder="true">LinkedIn</a><a href="${esc(C.links.resume)}" target="_blank" rel="noopener noreferrer" download data-placeholder="true">Resume</a>`;
+  let at = 0;
+  const goTo = i => SL[i].el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  const bar = document.createElement('div'); bar.id = 'bar';
+  const nav = document.createElement('nav'); nav.id = 'nav'; nav.setAttribute('aria-label', 'Sections');
+  CHAPTERS.forEach((name, ch) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Jump to ' + name);
+    b.innerHTML = `<span>${name}</span><i></i>`; b.onclick = () => goTo(SL.findIndex(s => s.ch === ch)); nav.appendChild(b);
+  });
+  const hint = document.createElement('div'); hint.id = 'hint'; hint.textContent = 'Scroll to explore ↓';
+  document.body.append(bar, nav, hint);
+  const mark = n => [...nav.children].forEach((b, ch) => b.classList.toggle('on', ch === SL[n].ch));
+  mark(0);
+
+  /* 4. playback: runs once, holds its last frame, replays if the visitor comes back from 2+ slides away */
+  const state = SL.map(() => ({ done: RM }));
+  const cues = SL.map((s, n) => {
+    if (n === N - 1) return null;
+    const cu = document.createElement('div'); cu.className = 'cue'; cu.setAttribute('aria-hidden', 'true');
+    cu.textContent = `Next · ${SL[n + 1].title} ↓`; s.el.appendChild(cu); return cu;
+  });
+  const hintSync = () => hint.classList.toggle('hide', scrollY > 40 || !!(cues[0] && cues[0].classList.contains('on')));
+  const syncCue = () => { cues.forEach((cu, n) => cu && cu.classList.toggle('on', n === at && state[n].done && !RM)); hintSync(); };
+  addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.width = (max > 0 ? 100 * scrollY / max : 0) + '%'; hintSync(); }, { passive: true });
+  function rewind(n) { const s = SL[n]; s.tl.pause(0); gsap.set(s.cur, { autoAlpha: 0 }); if (s.tl.reset) s.tl.reset(); }
+  function finish(n) {
+    state[n].done = true;
+    if (!RM && Math.abs(at - n) >= 2) { state[n].done = false; rewind(n); return; }
+    syncCue();
+  }
+  function play(n) {
+    const s = SL[n]; state[n].done = false; rewind(n);
+    gsap.set(s.cur, { autoAlpha: 1 });
+    s.tl.eventCallback('onComplete', () => finish(n));
+    s.tl.play(0);
+  }
+  const ratio = SL.map(() => 0), startT = SL.map(() => null), playing = SL.map(() => false), DWELL = 350;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const n = SL.findIndex(s => s.el === e.target);
+      ratio[n] = e.isIntersecting ? e.intersectionRatio : 0;
+      if (ratio[n] >= .24) {
+        if (!RM && !state[n].done && !SL[n].tl.isActive() && !startT[n]) startT[n] = setTimeout(() => { startT[n] = null; if (ratio[n] >= .24 && !state[n].done && !SL[n].tl.isActive()) play(n); }, DWELL);
+      } else if (startT[n]) { clearTimeout(startT[n]); startT[n] = null; }
+    });
+    const best = ratio.indexOf(Math.max(...ratio));
+    if (ratio[best] > 0 && best !== at) {
+      at = best; mark(best); syncCue();
+      if (!RM) state.forEach((s, m) => { if (Math.abs(m - best) >= 2 && s.done) { s.done = false; rewind(m); } });
+    }
+  }, { threshold: [0, .25, .5, .75, 1] });
+  SL.forEach(s => io.observe(s.el));
+  syncCue();
+
+  /* 5. command palette (Cmd/Ctrl+K) and theme */
+  const themes = ['auto', 'light', 'dark']; let ti = 0;
+  const cycleTheme = () => { ti = (ti + 1) % 3; if (themes[ti] === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = themes[ti]; };
+  const openUrl = u => window.open(u, '_blank', 'noopener');
+  const CMDS = [
+    ...SL.map((s, i) => ({ t: `Go to · ${s.title}`, run: () => goTo(i) })),
+    { t: 'Open GitHub', run: () => openUrl(C.links.github) }, { t: 'Open LinkedIn', run: () => openUrl(C.links.linkedin) },
+    { t: 'Download resume', run: () => openUrl(C.links.resume) }, { t: 'Send an email', run: () => { location.href = C.links.email; } },
+    { t: 'Change theme (auto / light / dark)', run: cycleTheme }
+  ];
+  const pal = $('#pal'), pin = $('#palIn'), plist = $('#palList'); let pi = 0, pc = [], palOpen = false, lastFocus = null;
+  const palRender = () => {
+    const qv = pin.value.trim().toLowerCase(); pc = CMDS.filter(x => x.t.toLowerCase().includes(qv)); pi = 0;
+    plist.innerHTML = pc.map((x, i) => `<li><button type="button" data-i="${i}" class="${i === 0 ? 'on' : ''}">${esc(x.t)}</button></li>`).join('') || '<li class="none">No match</li>';
+  };
+  const palMark = () => $$('#palList button').forEach((b, i) => b.classList.toggle('on', i === pi));
+  const palClose = () => { if (!palOpen) return; palOpen = false; pal.style.display = 'none'; pal.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus(); };
+  const palShow = () => { lastFocus = document.activeElement; palOpen = true; pin.value = ''; palRender(); pal.style.display = 'block'; pal.setAttribute('aria-hidden', 'false'); if (!RM) gsap.fromTo('#pal .box', { y: -16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .3, ease: 'expo.out' }); pin.focus(); };
+  const palRun = i => { const x = pc[i]; if (!x) return; palClose(); x.run(); };
+  $('#kbtn').onclick = palShow; $('#thm').onclick = cycleTheme;
+  pin.addEventListener('input', palRender);
+  pin.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { pi = Math.min(pc.length - 1, pi + 1); palMark(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { pi = Math.max(0, pi - 1); palMark(); e.preventDefault(); }
+    else if (e.key === 'Enter') { palRun(pi); e.preventDefault(); }
+  });
+  plist.addEventListener('click', e => { const b = e.target.closest('button'); if (b) palRun(+b.dataset.i); });
+  pal.addEventListener('click', e => { if (e.target === pal) palClose(); });
+  addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palOpen ? palClose() : palShow(); }
+    else if (e.key === 'Escape') palClose();
+  });
+
+  /* 6. the visitor's own pointer: same glide + press as the demo pointer */
+  if (!RM && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const me = document.createElement('div'); me.className = 'me'; me.setAttribute('aria-hidden', 'true');
+    me.innerHTML = '<div class="arrow"></div><span class="cursor-tag">you</span>'; document.body.appendChild(me);
+    gsap.set(me, { autoAlpha: 0, x: 0, y: 0, scale: 1 });
+    const sx = gsap.quickSetter(me, 'x', 'px'), sy = gsap.quickSetter(me, 'y', 'px');
+    let px = 0, py = 0, cx = 0, cy = 0, seen = false, shown = false, pressed = null;
+    document.documentElement.classList.add('fake-cursor');
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      px = e.clientX; py = e.clientY;
+      if (!seen) { seen = true; cx = px; cy = py; sx(cx); sy(cy); }
+      if (!shown) { shown = true; gsap.to(me, { autoAlpha: 1, duration: .25 }); }
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { shown = false; gsap.to(me, { autoAlpha: 0, duration: .2 }); });
+    gsap.ticker.add((t, dt) => { if (!seen) return; const f = 1 - Math.exp(-dt / 70); cx += (px - cx) * f; cy += (py - cy) * f; sx(cx); sy(cy); });
+    const PRESS = '.btnx,.step,.scn,.seg button,.mod,#top button,#top a,.underlink';
+    addEventListener('pointerdown', e => { gsap.to(me, { scale: .78, duration: .08 }); const t = e.target.closest && e.target.closest(PRESS); if (t) { pressed = t; gsap.to(t, { scale: .92, duration: .1 }); } });
+    addEventListener('pointerup', () => { gsap.to(me, { scale: 1, duration: .25, ease: 'back.out(3)' }); if (pressed) { gsap.to(pressed, { scale: 1, duration: .35, ease: 'back.out(4)' }); pressed = null; } });
+  }
+});
+</script>
+</body>
+</html>
